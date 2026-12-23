@@ -75,7 +75,7 @@ dialog{border:0;border-radius:24px 0 24px 24px;padding:24px;width:min(440px,92vw
   function barras(itens) { // [nome, valor de 0 a 100, texto]
     return el('ul', 'barras', itens.map(function (x) { var i = el('i'); i.style.width = x[1] + '%'; var li = el('li', '', [el('div', 'lin', [el('span', '', x[0]), el('span', '', x[2])]), el('div', 'trilho', i)]); li.title = x[0] + ': ' + x[2]; return li; }));
   }
-  function posicoes(l) { return el('ol', 'pos', l.map(function (s) { return el('li', '', [el('span', 'p', s.pos + 'º'), el('span', 'q', [s.nome, el('small', '', s.setor || 'Setor não informado')]), el('span', 'v', [votos(s.votos), s.empate ? el('small', '', 'Empate') : null])]); })); }
+  function posicoes(l) { return el('ol', 'pos', l.map(function (s) { return el('li', '', [el('span', 'p', s.pos + 'º'), el('span', 'q', [s.nome, el('small', '', [s.funcao, s.setor].filter(Boolean).join(' · ') || 'Setor não informado')]), el('span', 'v', [votos(s.votos), s.empate ? el('small', '', 'Empate') : null])]); })); }
   function vazio(t) { return el('p', 'vazio', t); }
   function situacao(n) { var f = D.fases.filter(function (x) { return x.fase === n; })[0]; return !f ? 'Data a definir' : f.situacao === 'aberta' ? 'Aberta até ' + f.fim : f.situacao === 'antes' ? 'Começa em ' + f.inicio : 'Encerrada em ' + f.fim; }
   function encerrada(n) { return D.fases.some(function (x) { return x.fase === n && x.situacao === 'depois'; }); }
