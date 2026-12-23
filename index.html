@@ -6,50 +6,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<!-- v1.3.1 - 23/12/2026 -->
+<!-- v1.4 - 23/12/2026 -->
 <title>Melhores do Ano 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--azul:#0071b9;--verde:#67bd45;--tinta:#13212e;--tinta2:#4d5d6c;--gelo:#f3f7fb;--linha:#d5e1ec}
-*{box-sizing:border-box}
-body{margin:0;background:var(--gelo);color:var(--tinta);font:500 16px/1.5 Montserrat,Arial,sans-serif}
-main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-header{background:var(--azul);color:#fff;border-radius:28px 0 28px 28px;padding:26px 24px;margin-bottom:16px}
-header p{margin:6px 0 0}h1{font-size:28px;line-height:1.15;margin:0;font-weight:800}
-.card{background:#fff;border:1px solid var(--linha);border-radius:24px 0 24px 24px;padding:22px 20px}
-h2{font-size:21px;line-height:1.25;margin:0 0 6px;outline:none}.dica{color:var(--tinta2);margin:0 0 18px;font-size:15px}
-label.campo,legend{display:block;font-weight:700;margin:0 0 6px}fieldset{border:0;padding:0;margin:20px 0 0}
-input[type=text],select{width:100%;min-height:52px;border:2px solid #7f93a5;border-radius:14px;padding:10px 14px;font:600 17px Montserrat,Arial,sans-serif;color:var(--tinta);background:#fff;margin-bottom:16px}
-:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
-h2:focus{outline:none}
-.op{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 12px;border:1px solid var(--linha);border-radius:14px;margin-bottom:8px;cursor:pointer}
-.op input{width:22px;height:22px;flex:none;accent-color:var(--azul)}.op:has(input:checked){border-color:var(--azul);background:#eaf4fb}.op:has(input:disabled){color:#5f6f7d;cursor:default}
-.acoes{display:flex;gap:10px;margin-top:20px}
-button{flex:1;min-height:52px;border-radius:14px;border:2px solid var(--azul);background:var(--azul);color:#fff;font:700 17px Montserrat,Arial,sans-serif;cursor:pointer}
-form button{width:100%}button.sec{background:#fff;color:var(--azul);flex:0 1 38%}button:disabled{opacity:.6;cursor:wait}
-#erro{background:#fdecec;color:#8f1414;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-weight:600}
-.passos{display:flex;gap:6px;margin:0 0 16px}.passos i{flex:1;height:6px;border-radius:6px;background:var(--linha)}.passos i.on{background:var(--verde)}
-.quem{background:#eaf4fb;border-radius:14px;padding:12px 14px;margin:0 0 18px}.quem b{display:block;font-size:18px}
-.res{border-top:1px solid var(--linha);padding:14px 0}.res b{display:block}.res span{color:var(--tinta2);font-size:15px}
-[hidden]{display:none!important}
+:root{--azul:#0071b9;--azul-2:#005a94;--claro:#e6f2fa;--verde:#67bd45;--verde-claro:#eaf6e5;--tinta:#13212e;--tinta-2:#4d5d6c;--gelo:#f3f7fb;--linha:#e4edf5;--campo:#7f93a5;--degrade:linear-gradient(120deg,#67bd45,#0071b9 70%);--sombra:0 1px 2px rgba(19,33,46,.04),0 10px 28px rgba(19,33,46,.07)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding:12px 0 110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gelo);color:var(--tinta);font:500 16px/1.5 Montserrat,system-ui,Arial,sans-serif}
+main{max-width:600px;margin:0 auto;padding:12px 12px 40px}
+header{position:relative;overflow:hidden;background:var(--azul);background-image:radial-gradient(120% 150% at 100% 110%,rgba(103,189,69,.55) 0%,rgba(103,189,69,0) 46%);color:#fff;border-radius:28px 0 28px 28px;padding:24px 22px 26px;margin-bottom:12px}
+header .eco{position:absolute;right:-34px;top:-24px;width:170px;fill:#fff;fill-opacity:.08}
+.logo{display:block;width:196px;height:auto;margin-bottom:26px;position:relative}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800;position:relative}
+header p{margin:10px 0 0;max-width:25em;position:relative}
+.votando header{padding:14px 18px;border-radius:20px 0 20px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.votando header .eco,.votando header p{display:none}.votando .logo{width:116px;margin:0;flex:none}.votando h1{font-size:15px;letter-spacing:0;font-weight:700;text-align:right}
+.card{background:#fff;border:1px solid var(--linha);border-radius:28px 0 28px 28px;box-shadow:var(--sombra);padding:22px 18px}
+h2{font-size:23px;line-height:1.22;letter-spacing:-.01em;margin:0 0 8px;font-weight:800;outline:none;text-wrap:balance}
+.dica{color:var(--tinta-2);margin:0 0 18px;font-size:15px}
+.nota{background:var(--claro);border-radius:14px 0 14px 14px;padding:12px 14px;margin:18px 0 0;font-size:14px}.nota b{display:block}
+.campo,legend{display:block;font-weight:700;margin:0 0 6px;padding:0}fieldset{border:0;padding:0;margin:0;min-width:0}
+input[type=text],input[type=search],select{width:100%;min-height:54px;border:2px solid var(--campo);border-radius:14px;padding:10px 14px;font:600 17px Montserrat,system-ui,Arial,sans-serif;color:var(--tinta);background:#fff;margin:0 0 16px;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}input::placeholder{color:#5f6f7d;font-weight:500;opacity:1}
+input[type=text]:focus,input[type=search]:focus,select:focus{border-color:var(--azul);outline:3px solid rgba(0,113,185,.22);outline-offset:0}
+button{font:700 16px Montserrat,system-ui,Arial,sans-serif;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}h2:focus-visible{outline:none}
+.pri,.sec{flex:1;min-height:54px;border-radius:14px;border:2px solid var(--azul);background:var(--azul);color:#fff;padding:8px 16px;font-size:17px}
+.sec{flex:0 0 auto;background:#fff;color:var(--azul-2);border-color:#b9d6ea}form .pri{width:100%}button:disabled{cursor:default}.pri:disabled,.sec:disabled{opacity:.65;cursor:wait}
+#erro{background:#fdecec;color:#8f1414;border-radius:14px 0 14px 14px;padding:12px 14px;margin:0 0 16px;font-weight:600}
+.passos{list-style:none;display:flex;gap:6px;margin:0 0 18px;padding:0;font-size:13px;font-weight:700;color:var(--tinta-2)}
+.passos li{flex:1;border-top:5px solid #d5e1ec;padding-top:6px}.passos .feito{border-color:var(--verde)}.passos .agora{border-color:var(--azul);color:var(--azul-2)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.busca{position:relative}.busca svg{position:absolute;left:16px;top:16px;width:22px;height:22px;stroke:var(--azul);pointer-events:none}.busca input{padding-left:48px;padding-right:52px;margin:0}
+.busca input::-webkit-search-cancel-button{display:none}
+.limpar{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;border-radius:12px;background:none;padding:0}.limpar svg{position:static;width:20px;height:20px;stroke:var(--tinta-2);display:block;margin:auto}
+.sub{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:14px 0 6px;font-weight:700;font-size:15px}
+.link{border:0;background:none;color:var(--azul-2);min-height:44px;padding:0 4px;font-size:15px;text-decoration:underline;text-underline-offset:3px;flex:none}
+.setores{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:0;padding:0}
+.setores button{width:100%;height:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid #cfe0ec;background:#fff;border-radius:14px 0 14px 14px;padding:8px 12px;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.setores span{color:var(--tinta-2);font-weight:600;flex:none}
+.pessoas{list-style:none;margin:0;padding:0}.pessoas li+li{border-top:1px solid var(--linha)}
+.pessoa{width:100%;min-height:64px;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;border-radius:14px;padding:8px 6px}
+.ini{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px 0 13px 13px;background:var(--claro);color:var(--azul-2);font-weight:800;font-size:15px}
+.quem{flex:1;min-width:0;display:block;overflow-wrap:anywhere;line-height:1.3}.quem small{display:block;font-size:14px;font-weight:500;color:var(--tinta-2);margin-top:1px}
+.pessoa svg{width:18px;height:18px;stroke:var(--azul);flex:none}.pessoa:disabled .ini{background:#edf1f5;color:#5f6f7d}.pessoa:disabled{color:#5f6f7d}
+.mais{width:100%;min-height:48px;border:1px solid #cfe0ec;background:#fff;border-radius:14px;color:var(--azul-2);margin-top:8px}
+.vazio{padding:14px 0 4px;color:var(--tinta-2);margin:0}
+.escolhido{display:flex;align-items:center;gap:12px;background:var(--claro);border-radius:18px 0 18px 18px;padding:12px;margin:0 0 18px;font-weight:700}.escolhido .ini{background:var(--azul);color:#fff}
+.op{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 12px;border:1px solid #cfe0ec;border-radius:14px 0 14px 14px;margin-bottom:8px;cursor:pointer;line-height:1.35}
+.op input{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid var(--campo);border-radius:8px 0 8px 8px;background:#fff center/16px no-repeat;cursor:inherit}
+.op input:checked{border-color:var(--azul);background-color:var(--azul);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8.5l3.4 3.4L13 5'/></svg>")}
+.op:has(input:checked){border-color:var(--azul);background:var(--claro);font-weight:600}.op:has(input:disabled){color:#5f6f7d;background:#f7f9fb;cursor:default}
+.outro{margin:4px 0 0;padding:4px 0 0}
+.acoes{position:sticky;bottom:0;background:#fff;display:flex;flex-wrap:wrap;gap:10px;margin:14px -18px -22px;padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);border-radius:0 0 28px 28px}
+.conta{flex:1 0 100%;margin:0;font-size:14px;font-weight:700;color:var(--tinta-2)}
+.res{border:1px solid #cfe0ec;border-radius:18px 0 18px 18px;padding:12px;margin:0 0 10px}.res .topo{display:flex;align-items:center;gap:12px;font-weight:700}
+.res ul{margin:8px 0 2px;padding:0 0 0 20px;font-size:15px;color:var(--tinta-2)}.res li::marker{color:var(--verde)}
+.op.sim{margin-top:18px;align-items:flex-start;font-size:15px}
+.fim{text-align:center;padding:18px 0 10px}.fim .dica{margin:0 auto;max-width:26em}.selo{width:76px;height:76px;margin:0 auto 18px;border-radius:24px 0 24px 24px;background:var(--verde);display:grid;place-items:center}.selo svg{width:40px;height:40px;stroke:var(--tinta)}
+@media (hover:hover){.pri:not(:disabled):hover{background:var(--azul-2);border-color:var(--azul-2)}.sec:not(:disabled):hover,.mais:hover,.setores button:hover,.pessoa:not(:disabled):hover,.op:not(:has(:disabled)):hover{background-color:var(--claro)}}
+@media (min-width:600px){main{padding:28px 20px 60px}header{padding:34px 34px 36px;border-radius:32px 0 32px 32px}h1{font-size:40px}.logo{width:230px}.card{padding:30px 32px}.acoes{margin:16px -32px -30px;padding:14px 32px 20px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.setores{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:no-preference){#tela>*{animation:entra .28s ease-out}@keyframes entra{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Melhores do Ano 2026</h1><p>Chegou a hora de reconhecer quem fez a diferença.</p></header>
+<header><svg class="eco" viewBox="0 0 150 190" aria-hidden="true"><path d="M0 0A47 47 0 0 1 0 94Z"/><path d="M103 0L150 0L150 47A47 47 0 0 1 103 94A47 47 0 0 1 56 47A47 47 0 0 1 103 0Z"/><path d="M47 95A47 47 0 0 1 94 142A47 47 0 0 1 47 189L0 189L0 142A47 47 0 0 1 47 95Z"/><path d="M150 95A47 47 0 0 0 150 189Z"/></svg><svg class="logo" role="img" aria-label="Convém e Hakuo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1212 248.8"><g fill="#67bd45" transform="translate(0 0)"><path d="M0 0A47 47 0 0 1 0 94Z"/><path d="M103 0L150 0L150 47A47 47 0 0 1 103 94A47 47 0 0 1 56 47A47 47 0 0 1 103 0Z"/><path d="M47 95A47 47 0 0 1 94 142A47 47 0 0 1 47 189L0 189L0 142A47 47 0 0 1 47 95Z"/><path d="M150 95A47 47 0 0 0 150 189Z"/></g><svg x="195.2" y="83.3" width="408.1" height="106.7" viewBox="0 0 3247 849" preserveAspectRatio="xMidYMid meet"><g fill="#ffffff"><g transform="translate(0.000000,849.000000) scale(0.100000,-0.100000)"><path d="M0 4295 l0 -4195 653 2 652 3 3 2023 2 2022 1935 0 1935 0 0 -1615 0 -1615 655 0 655 0 0 3785 0 3785 -655 0 -655 0 0 -1505 0 -1505 -1935 0 -1935 0 0 1505 0 1505 -655 0 -655 0 0 -4195z M14760 4705 l0 -3785 655 0 655 0 2 992 3 991 1100 -1401 1100 -1402 763 0 c419 0 762 2 762 5 0 2 -689 940 -1531 2082 -843 1143 -1532 2083 -1533 2088 -1 6 465 518 1034 1138 569 620 1037 1132 1038 1137 3 7 -290 10 -856 10 l-859 0 -509 -546 -509 -546 -3 1511 -2 1511 -655 0 -655 0 0 -3785z M10305 6650 c-2073 -149 -3484 -2056 -3019 -4079 422 -1830 2257 -2934 4091 -2461 503 130 1005 402 1368 741 l68 64 511 5 511 5 0 1325 c0 1390 0 1392 -45 1660 -282 1668 -1800 2861 -3485 2740z m455 -1330 c1134 -141 1921 -1201 1725 -2325 -202 -1159 -1314 -1885 -2450 -1599 -1114 281 -1767 1475 -1404 2569 297 893 1203 1469 2129 1355z M28975 6654 c-2050 -124 -3483 -1968 -3089 -3976 367 -1874 2222 -3041 4089 -2572 1892 475 2974 2549 2288 4384 -504 1349 -1872 2250 -3288 2164z m416 -1339 c1531 -203 2273 -1953 1349 -3180 -975 -1295 -2960 -975 -3491 563 -475 1380 695 2810 2142 2617z M19537 6553 c-11 -11 -8 -3750 3 -3928 65 -1012 652 -1890 1565 -2340 1605 -789 3522 130 3935 1888 69 290 64 132 67 2370 l4 2017 -654 0 -654 0 -6 -1252 c-4 -689 -7 -1554 -7 -1923 0 -524 -4 -693 -15 -775 -67 -496 -371 -921 -810 -1136 -927 -451 -2007 165 -2105 1201 -6 70 -10 644 -10 1570 0 803 -3 1652 -7 1888 l-6 427 -647 0 c-356 0 -650 -3 -653 -7z" /></g></g></svg><rect x="634.9" y="83.3" width="3" height="106.7" rx="1.5" fill="#ffffff" fill-opacity=".5"/><svg x="669.5" y="83.3" width="542.5" height="106.7" viewBox="0 0 3549 698" preserveAspectRatio="xMidYMid meet"><g fill="#ffffff"><g transform="translate(0.000000,698.000000) scale(0.100000,-0.100000)"><path d="M23275 6528 c-423 -247 -775 -452 -782 -456 -7 -5 60 -129 200 -369 201 -344 213 -362 232 -349 11 7 355 208 765 446 410 238 752 438 762 444 14 10 -8 53 -192 369 -114 197 -209 360 -211 361 -2 2 -350 -199 -774 -446z M3055 6689 c-1601 -149 -2871 -1399 -3040 -2994 -195 -1835 1140 -3481 2985 -3681 839 -91 1715 160 2394 684 156 121 337 285 331 300 -3 8 -130 210 -281 449 l-276 433 -146 -141 c-391 -377 -763 -583 -1212 -673 -1682 -336 -3131 1202 -2705 2870 311 1219 1568 1973 2790 1675 470 -115 857 -358 1228 -770 76 -86 142 -157 146 -159 4 -1 130 208 279 465 l273 468 -127 123 c-535 519 -1180 834 -1919 937 -133 19 -577 28 -720 14z M8305 5089 c-1520 -82 -2630 -1531 -2329 -3039 275 -1379 1592 -2269 2974 -2009 1062 200 1877 1052 2047 2139 26 164 26 589 0 745 -219 1328 -1348 2236 -2692 2164z m467 -1039 c902 -191 1445 -1109 1162 -1966 -129 -390 -421 -727 -793 -914 -601 -301 -1321 -166 -1787 333 -735 790 -449 2062 556 2471 249 102 598 132 862 76z M13945 5089 c-1089 -60 -2026 -835 -2300 -1904 -79 -307 -78 -299 -82 -1342 l-4 -933 505 0 505 0 4 887 c5 997 4 983 82 1218 134 400 436 744 805 919 873 412 1888 -87 2130 -1048 48 -190 50 -249 50 -1473 l0 -1143 505 0 505 0 0 1178 c0 1234 -3 1316 -45 1548 -238 1287 -1353 2164 -2660 2093z M23445 5089 c-1564 -89 -2663 -1567 -2319 -3117 192 -865 849 -1581 1700 -1855 863 -278 1906 -54 2527 541 88 85 277 297 277 312 0 7 -716 652 -730 658 -4 1 -42 -35 -84 -80 -345 -371 -699 -532 -1171 -533 -290 0 -453 35 -690 150 -124 60 -306 177 -294 189 2 2 728 423 1614 936 885 512 1611 933 1613 935 20 19 -135 446 -220 605 -447 841 -1281 1313 -2223 1259z m453 -1038 c260 -56 463 -162 660 -347 59 -55 74 -75 65 -84 -21 -22 -2498 -1427 -2505 -1421 -18 16 -41 216 -41 356 0 775 571 1415 1353 1518 86 12 376 -2 468 -22z M28570 5079 c-1075 -124 -1947 -899 -2198 -1954 -68 -283 -66 -245 -69 -1282 l-4 -943 506 0 505 0 0 835 c0 519 4 873 11 933 62 573 434 1076 956 1294 834 348 1788 -130 2048 -1027 61 -212 59 -159 62 -1467 l4 -1198 504 0 504 0 4 1217 c4 1354 -1 1263 72 1491 279 878 1216 1328 2037 980 436 -186 774 -568 902 -1023 62 -218 59 -150 63 -1463 l4 -1202 505 0 505 0 -4 1243 c-4 1309 -3 1276 -52 1522 -305 1513 -1845 2409 -3310 1924 -437 -145 -872 -446 -1160 -803 -80 -100 -69 -99 -135 -16 -533 672 -1412 1037 -2260 939z M16624 5003 c3 -10 383 -1078 844 -2373 l838 -2355 556 -3 c504 -2 556 -1 562 14 34 88 1670 4695 1674 4712 4 22 4 22 -535 22 l-540 0 -21 -57 c-12 -32 -271 -787 -577 -1678 -306 -890 -558 -1621 -560 -1623 -6 -6 50 -166 -585 1683 -309 902 -566 1648 -572 1658 -8 16 -45 17 -549 17 -510 0 -540 -1 -535 -17z" /></g></g></svg><svg x="503.7" y="224.9" width="399.8" height="23.9" viewBox="0 0 3181 190" preserveAspectRatio="xMidYMid meet"><g fill="#ffffff"><g transform="translate(0.000000,190.000000) scale(0.100000,-0.100000)"><path d="M20630 1890 c-342 -27 -625 -224 -770 -534 -144 -307 -110 -699 84 -969 341 -477 1077 -521 1488 -90 28 29 28 29 -101 157 l-128 128 -84 -64 c-416 -316 -929 -78 -929 432 0 507 513 741 929 424 40 -31 74 -54 75 -52 2 2 52 59 111 128 60 69 115 133 123 143 14 16 12 21 -19 53 -122 126 -345 224 -540 239 -41 3 -92 7 -114 9 -22 1 -78 -1 -125 -4z M28475 1889 c-508 -46 -867 -434 -869 -939 -2 -554 396 -944 964 -944 680 0 1132 606 928 1244 -109 342 -442 609 -792 635 -39 3 -87 7 -106 9 -19 2 -75 -1 -125 -5z m239 -385 c292 -75 471 -404 390 -717 -138 -534 -873 -557 -1049 -33 -149 444 220 863 659 750z M550 1876 c-337 -73 -523 -328 -471 -646 41 -248 167 -339 655 -475 280 -77 359 -153 294 -283 -85 -172 -450 -141 -728 63 -33 25 -62 45 -64 45 -2 0 -57 -64 -122 -141 -118 -141 -118 -141 -93 -160 241 -192 441 -263 744 -263 418 -2 642 167 680 510 25 218 -80 398 -290 499 -86 42 -141 60 -413 139 -194 57 -253 95 -268 173 -43 228 349 261 650 54 61 -42 53 -48 165 116 117 171 119 150 -18 232 -206 124 -511 182 -721 137z M30955 1884 c-329 -54 -515 -255 -515 -560 0 -278 130 -415 490 -519 427 -123 480 -153 480 -273 0 -224 -415 -228 -732 -6 -44 31 -81 54 -83 52 -61 -66 -225 -274 -222 -282 6 -19 139 -115 217 -155 300 -156 677 -177 930 -53 184 90 289 267 290 487 0 292 -150 432 -602 559 -316 89 -368 122 -368 231 0 217 327 223 672 13 20 -13 38 -21 41 -18 21 26 197 290 197 297 0 34 -255 163 -395 199 -99 25 -320 40 -400 28z M22616 962 c-214 -504 -391 -920 -393 -925 -3 -4 89 -6 203 -5 l206 3 82 200 82 200 389 0 390 0 81 -200 82 -200 212 -3 c119 -1 210 1 208 6 -1 5 -178 422 -393 926 l-390 916 -185 0 -185 0 -389 -918z m692 131 l119 -293 -242 0 -242 0 121 295 c66 162 121 293 122 292 1 -1 56 -134 122 -294z M2372 1233 c4 -703 4 -701 96 -878 249 -477 1135 -473 1387 6 99 188 105 243 105 937 l0 562 -200 0 -200 0 0 -542 c0 -557 -4 -624 -41 -723 -105 -280 -560 -297 -698 -26 -48 94 -51 129 -51 729 l0 562 -200 0 -201 0 3 -627z M4970 946 l0 -916 200 0 200 0 0 274 0 274 233 5 c291 6 400 31 545 124 384 245 350 878 -58 1075 -147 72 -144 71 -657 75 l-463 4 0 -915z m812 543 c148 -32 222 -119 222 -264 1 -213 -111 -285 -445 -285 l-189 0 0 280 0 280 180 0 c98 0 203 -5 232 -11z M7310 945 l0 -915 698 2 697 3 3 178 2 177 -500 0 -500 0 0 190 0 190 430 0 430 0 0 180 0 180 -430 0 -430 0 2 188 3 187 488 3 487 2 0 175 0 175 -690 0 -690 0 0 -915z M9660 946 l0 -916 200 0 200 0 0 295 0 295 158 0 158 0 198 -295 199 -295 234 0 c185 0 233 3 227 13 -4 6 -104 153 -222 325 -118 172 -212 315 -210 316 1 2 37 20 78 42 406 208 414 838 15 1051 -143 76 -151 77 -722 81 l-513 3 0 -915z m965 526 c224 -103 200 -414 -38 -484 -28 -8 -123 -12 -282 -13 l-240 0 -3 263 -2 263 257 -3 c244 -3 261 -4 308 -26z M12150 945 l0 -915 195 0 195 0 2 592 3 592 252 -382 c139 -210 256 -382 261 -382 5 0 123 174 263 387 l254 387 3 -597 2 -597 200 0 200 0 0 915 0 915 -219 0 -220 0 -147 -237 c-81 -131 -189 -304 -240 -386 l-91 -147 -239 385 -239 385 -217 0 -218 0 0 -915z M15010 945 l0 -915 700 0 700 0 0 180 0 180 -500 0 -500 0 0 190 0 190 433 2 432 3 3 177 2 178 -432 2 -433 3 0 185 0 185 488 3 487 2 0 175 0 175 -690 0 -690 0 0 -915z M17360 946 l0 -916 205 0 205 0 0 295 0 295 155 0 155 0 197 -295 196 -295 234 0 c128 0 233 2 233 5 0 3 -99 150 -220 327 l-220 321 73 36 c419 205 427 858 14 1061 -154 75 -142 74 -714 78 l-513 3 0 -915z m923 539 c199 -52 269 -284 127 -426 -74 -74 -105 -81 -392 -87 l-248 -4 0 266 0 266 228 0 c169 0 242 -4 285 -15z M25040 946 l0 -916 393 0 c499 0 608 15 792 108 678 341 666 1322 -21 1633 -175 79 -199 82 -706 86 l-458 4 0 -915z m844 539 c354 -75 528 -475 355 -817 -100 -198 -255 -268 -593 -268 l-206 0 0 550 0 550 188 0 c125 0 210 -5 256 -15z" /></g></g></svg></svg><h1>Melhores do Ano 2026</h1><p>Chegou a hora de reconhecer quem fez a diferença em 2026!</p></header>
 <section class="card"><div id="erro" role="alert" hidden></div><div id="tela"><h2>Carregando...</h2></div></section>
 </main>
 <script>
 (function () {
   var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxJdsC1XvdVtW-BWzzIitGtQhbeUEIuNNY_B_4S58Rckf4wnXpDgYPzEp-7uNiWqURI/exec';
   var LIMITE = 25000;
-  var tela = document.getElementById('tela'), erro = document.getElementById('erro'), eu = null, quem = {}, votos = [], passo = 0;
+  var tela = document.getElementById('tela'), erro = document.getElementById('erro'), eu = null, quem = {}, votos = [], passo = 0, onde = '', enviando = false;
+  function ico(d) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); [['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke-width', '2.6'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true']].forEach(function (a) { s.setAttribute(a[0], a[1]); }); p.setAttribute('d', d); s.appendChild(p); return s; }
+  var LUPA = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21', X = 'M6 6l12 12M18 6 6 18', SETA = 'M9 5l7 7-7 7', VISTO = 'M4 12.5l5.2 5.2L20 7';
   function el(tag, attrs, filhos) {
     var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { if (k === 'texto') e.textContent = attrs[k]; else if (k === 'clique') e.addEventListener('click', attrs[k]); else if (attrs[k] !== false) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); });
     (filhos || []).forEach(function (f) { if (f) e.appendChild(f); }); return e;
   }
-  function mostrar(filhos) { falha(''); tela.textContent = ''; filhos.forEach(function (f) { if (f) tela.appendChild(f); }); var h = tela.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  function mostrar(filhos) {
+    falha(''); tela.textContent = ''; filhos.forEach(function (f) { if (f) tela.appendChild(f); }); document.body.classList.toggle('votando', !!eu);
+    var h = tela.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); window.scrollTo(0, 0);
+  }
   function falha(t) { erro.textContent = t; erro.hidden = !t; if (t) erro.scrollIntoView({ block: 'center' }); }
   tela.addEventListener('input', function () { falha(''); });
   function ocupado(b, sim, t) { b.disabled = sim; b.textContent = t; }
@@ -65,7 +106,7 @@ form button{width:100%}button.sec{background:#fff;color:var(--azul);flex:0 1 38%
     }
     tentar(1).then(function (r) { if (sempre) sempre(); certo(r); }, function () { if (sempre) sempre(); falha('Não foi possível falar com o servidor. Verifique a internet e tente de novo.'); });
   }
-  function fim(titulo, texto) { mostrar([el('h2', { texto: titulo }), el('p', { 'class': 'dica', texto: texto })]); }
+  function fim(titulo, texto, certo) { eu = null; mostrar([el('div', { 'class': 'fim' }, [certo ? el('div', { 'class': 'selo' }, [ico(VISTO)]) : null, el('h2', { texto: titulo }), el('p', { 'class': 'dica', texto: texto })])]); }
 
   function inicio(periodo) {
     var ponto = el('input', { type: 'text', id: 'ponto', inputmode: 'numeric', autocomplete: 'off', maxlength: '12' });
@@ -73,55 +114,111 @@ form button{width:100%}button.sec{background:#fff;color:var(--azul);flex:0 1 38%
     nasc.addEventListener('input', function () { var n = nasc.value.replace(/\D/g, '').slice(0, 4); nasc.value = n.length > 2 ? n.slice(0, 2) + '/' + n.slice(2) : n; });
     var uni = el('select', { id: 'unidade' }), caixaUni = el('div', { hidden: true }, [el('label', { 'class': 'campo', 'for': 'unidade', texto: 'Sua unidade' }), uni]);
     [ponto, nasc].forEach(function (c) { c.addEventListener('input', function () { caixaUni.hidden = true; uni.textContent = ''; }); });
-    var b = el('button', { type: 'submit', texto: 'Continuar' });
-    var f = el('form', { novalidate: true }, [el('label', { 'class': 'campo', 'for': 'ponto', texto: 'Número do ponto' }), ponto, el('label', { 'class': 'campo', 'for': 'nasc', texto: 'Dia e mês do seu nascimento' }), nasc, caixaUni, b]);
+    var b = el('button', { type: 'submit', 'class': 'pri', texto: 'Continuar' });
+    var f = el('form', { novalidate: true }, [el('div', { 'class': 'duas' }, [el('div', {}, [el('label', { 'class': 'campo', 'for': 'ponto', texto: 'Número do ponto' }), ponto]), el('div', {}, [el('label', { 'class': 'campo', 'for': 'nasc', texto: 'Dia e mês de nascimento' }), nasc])]), caixaUni, b]);
     f.addEventListener('submit', function (ev) {
       ev.preventDefault(); falha(''); quem = { ponto: ponto.value, nascimento: nasc.value, unidade: uni.value };
       if (!ponto.value.trim() || !/^\d{2}\/\d{2}$/.test(nasc.value)) return falha('Informe o número do ponto e o dia e mês de nascimento, por exemplo 05/03.');
       ocupado(b, true, 'Conferindo...');
-      chamar('entrar', quem, function (r) { if (r.jaVotou) return fim('Você já votou', r.erro); if (r.unidades) { uni.textContent = ''; uni.appendChild(el('option', { value: '', texto: 'Escolha' })); r.unidades.forEach(function (u) { uni.appendChild(el('option', { value: u, texto: u })); }); caixaUni.hidden = false; } if (!r.ok) return falha(r.erro); eu = r; votos = []; passo = 0; escolher(); }, function () { ocupado(b, false, 'Continuar'); });
+      chamar('entrar', quem, function (r) { if (r.jaVotou) return fim('Você já votou', r.erro, true); if (r.unidades) { uni.textContent = ''; uni.appendChild(el('option', { value: '', texto: 'Escolha' })); r.unidades.forEach(function (u) { uni.appendChild(el('option', { value: u, texto: u })); }); caixaUni.hidden = false; } if (!r.ok) return falha(r.erro); eu = r; votos = []; passo = 0; history.pushState({ voto: 1 }, ''); quemE(); }, function () { ocupado(b, false, 'Continuar'); });
     });
-    mostrar([el('h2', { texto: 'Identifique-se para votar' }), el('p', { 'class': 'dica', texto: 'Você vai indicar os colegas da sua unidade que mais se destacaram no ano. Suas indicações ficam registradas com o seu nome e são vistas apenas pela equipe responsável pela votação. Votação aberta até ' + periodo.fim + '.' }), f]);
+    mostrar([el('h2', { texto: 'Identifique-se para votar' }), el('p', { 'class': 'dica', texto: 'Indique os três colegas da sua unidade que, na sua opinião, mais se destacaram profissionalmente ao longo do ano.' }), f,
+      el('p', { 'class': 'nota' }, [el('b', { texto: 'Votação aberta até ' + periodo.fim }), el('span', { texto: 'Suas indicações ficam registradas com o seu nome e são vistas apenas pela equipe responsável pela votação.' })])]);
   }
 
-  function escolher() {
-    var v = votos[passo] || (votos[passo] = { id: '', motivos: [], outro: '' }), nomes = ['primeiro', 'segundo', 'terceiro'];
-    var usados = votos.filter(function (x, i) { return i !== passo; }).map(function (x) { return x.id; });
-    var sel = el('select', { id: 'colega' }, [el('option', { value: '', texto: 'Escolha um colega' })]), setores = {};
-    eu.colegas.forEach(function (c) { if (usados.indexOf(c.id) < 0) (setores[c.setor || 'Outros'] = setores[c.setor || 'Outros'] || []).push(c); });
-    Object.keys(setores).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (s) { sel.appendChild(el('optgroup', { label: s }, setores[s].map(function (c) { return el('option', { value: c.id, texto: c.nome }); }))); });
-    sel.value = v.id; sel.addEventListener('change', function () { v.id = sel.value; });
+  /* ---------- busca de colegas: sem acento, em qualquer ordem e com grafia parecida ---------- */
+  function limpo(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function som(s) { // Thiago = Tiago, Luiz = Luis, Kelly = Queli, Raphael = Rafael
+    return limpo(s).replace(/ph/g, 'f').replace(/[cs]h/g, 'x').replace(/h/g, '').replace(/y/g, 'i').replace(/w/g, 'v').replace(/qu(?=[ei])|k/g, 'K').replace(/c(?=[ei])|z/g, 's').replace(/c/g, 'K').replace(/n(?=[pb])/g, 'm').replace(/(.)\1+/g, '$1');
+  }
+  function procurar(texto) {
+    var q = limpo(texto).split(/[^a-z0-9]+/).filter(Boolean), qs = q.map(som);
+    function bate(termos, palavras) { return termos.every(function (t) { return palavras.some(function (p) { return p.indexOf(t) === 0; }); }); }
+    function parecido(n) { var ns = n.map(som); return q.every(function (t, i) { return bate([t], n) || (qs[i].length > 2 && bate([qs[i]], ns)); }); }
+    return eu.colegas.map(function (c) {
+      var n = limpo(c.nome).split(/[^a-z0-9]+/), s = limpo(c.setor).split(/[^a-z0-9]+/);
+      return { c: c, nota: bate(q, n) ? (n[0].indexOf(q[0]) === 0 ? 0 : 1) : parecido(n) ? 2 : bate(q, n.concat(s)) ? 3 : 9 };
+    }).filter(function (x) { return x.nota < 9; }).sort(function (a, b) { return a.nota - b.nota || a.c.nome.localeCompare(b.c.nome, 'pt-BR'); }).map(function (x) { return x.c; });
+  }
+  function siglas(nome) { var p = nome.split(' ').filter(function (x) { return x.length > 2; }); return ((p[0] || nome).charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
+  function rosto(c, tag) { return [el('span', { 'class': 'ini', 'aria-hidden': 'true', texto: siglas(c.nome) }), el('span', { 'class': 'quem' }, [document.createTextNode(c.nome), el('small', { texto: tag || c.setor || 'Setor não informado' })])]; }
+  function pessoa(id) { return eu.colegas.filter(function (c) { return c.id === id; })[0]; }
+  function completo(v) { return !!(v && v.id && v.motivos.length && (v.motivos.indexOf(eu.motivos.length - 1) < 0 || v.outro.trim())); }
+  function passos(n) {
+    var l = []; for (var i = 0; i <= eu.quantos; i++) l.push(el('li', { 'class': i === n ? 'agora' : completo(votos[i]) ? 'feito' : '', 'aria-current': i === n ? 'step' : false, texto: i < eu.quantos ? (i + 1) + 'ª' : 'Conferir' }, i < eu.quantos ? [el('span', { 'class': 'so-leitor', texto: ' indicação' })] : []));
+    return el('ol', { 'class': 'passos', 'aria-label': 'Etapas do voto' }, l);
+  }
+
+  /* ---------- quem ---------- */
+  function quemE() {
+    onde = 'quem'; var v = votos[passo] || (votos[passo] = { id: '', motivos: [], outro: '' }), LOTE = 8, limite = LOTE, setor = null;
+    var campo = el('input', { type: 'search', id: 'colega', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', enterkeyhint: 'search', placeholder: 'Nome ou sobrenome' });
+    var limpar = el('button', { type: 'button', 'class': 'limpar', 'aria-label': 'Limpar a busca', hidden: true, clique: function () { campo.value = ''; setor = null; listar(); campo.focus(); } }, [ico(X)]);
+    var aviso = el('span', { role: 'status' }), voltarSetor = el('button', { type: 'button', 'class': 'link', texto: 'Ver todos os setores', clique: function () { setor = null; listar(); } }), lista = el('div');
+    var setores = {}; eu.colegas.forEach(function (c) { var s = c.setor || 'Setor não informado'; (setores[s] = setores[s] || []).push(c); });
+    function linhas(gente) {
+      var ul = el('ul', { 'class': 'pessoas' }, gente.slice(0, limite).map(function (c) {
+        var usado = votos.some(function (x, i) { return i !== passo && x.id === c.id; });
+        return el('li', {}, [el('button', { type: 'button', 'class': 'pessoa', disabled: usado, clique: function () { if (v.id !== c.id) votos[passo] = { id: c.id, motivos: [], outro: '' }; porQue(); } }, rosto(c, usado ? 'Você já indicou' : '').concat(usado ? [] : [ico(SETA)]))]);
+      })), falta = gente.length - limite;
+      lista.appendChild(ul); if (falta > 0) lista.appendChild(el('button', { type: 'button', 'class': 'mais', texto: 'Mostrar mais ' + Math.min(falta, 20), clique: function () { var n = limite; limite += 20; listar(true); lista.querySelectorAll('.pessoa')[n].focus(); } }));
+    }
+    function listar(manter) {
+      if (!manter) limite = LOTE; var t = campo.value.trim(), gente; lista.textContent = ''; limpar.hidden = !campo.value; voltarSetor.hidden = !setor || !!t;
+      if (limpo(t).replace(/[^a-z0-9]/g, '')) {
+        gente = procurar(t); aviso.textContent = gente.length ? gente.length + (gente.length > 1 ? ' colegas encontrados' : ' colega encontrado') : 'Nenhum colega encontrado';
+        if (gente.length) return linhas(gente); return lista.appendChild(el('p', { 'class': 'vazio', texto: 'Confira o nome ou limpe a busca para procurar pelo setor. Aparecem aqui apenas os colegas da sua unidade.' }));
+      }
+      if (setor) { aviso.textContent = setor; return linhas(setores[setor]); }
+      if (eu.colegas.length <= 12) { limite = 12; aviso.textContent = 'Colegas da sua unidade'; return linhas(eu.colegas); }
+      aviso.textContent = 'Ou procure pelo setor';
+      lista.appendChild(el('ul', { 'class': 'setores' }, Object.keys(setores).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).map(function (s) { return el('li', {}, [el('button', { type: 'button', clique: function () { setor = s; listar(); voltarSetor.focus({ preventScroll: true }); caixa.scrollIntoView(); } }, [document.createTextNode(s.replace(/\//g, '/\u200b') + ' '), el('span', { texto: String(setores[s].length) })])]); })));
+    }
+    campo.addEventListener('input', function () { listar(); }); campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') campo.blur(); });
+    campo.addEventListener('focus', function () { if (matchMedia('(pointer:coarse)').matches) setTimeout(function () { caixa.scrollIntoView(); }, 300); }); // o teclado do celular nao cobre os nomes
+    var caixa = el('div', {}, [el('label', { 'class': 'campo', 'for': 'colega', texto: 'Procure pelo nome' }), el('div', { 'class': 'busca' }, [ico(LUPA), campo, limpar])]);
+    listar();
+    mostrar([passos(passo), el('h2', { texto: 'Quem é o ' + ['primeiro', 'segundo', 'terceiro'][passo] + ' colega que você indica?' }), el('p', { 'class': 'dica', texto: passo ? 'As três indicações têm o mesmo peso.' : 'Olá, ' + eu.nome + '! Você está votando pela unidade ' + eu.unidade + '.' }),
+      caixa, el('div', { 'class': 'sub' }, [aviso, voltarSetor]), lista, passo || v.id ? el('div', { 'class': 'acoes' }, [el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar })]) : null]);
+  }
+
+  /* ---------- por que ---------- */
+  function porQue() {
+    onde = 'porque'; var v = votos[passo], c = pessoa(v.id), conta = el('p', { 'class': 'conta', role: 'status' });
     var outro = el('input', { type: 'text', id: 'outro', maxlength: '80' }); outro.value = v.outro; outro.addEventListener('input', function () { v.outro = outro.value; });
-    var caixaOutro = el('div', {}, [el('label', { 'class': 'campo', 'for': 'outro', texto: 'Qual?' }), outro]), caixas = [];
-    function acertar() { v.motivos = caixas.filter(function (c) { return c.checked; }).map(function (c) { return Number(c.value); }); caixas.forEach(function (c) { c.disabled = !c.checked && v.motivos.length >= 3; }); caixaOutro.hidden = v.motivos.indexOf(eu.motivos.length - 1) < 0; }
-    var ops = eu.motivos.map(function (m, i) { var c = el('input', { type: 'checkbox', value: String(i) }); c.checked = v.motivos.indexOf(i) >= 0; c.addEventListener('change', acertar); caixas.push(c); return el('label', { 'class': 'op' }, [c, el('span', { texto: m })]); });
+    var caixaOutro = el('div', { 'class': 'outro' }, [el('label', { 'class': 'campo', 'for': 'outro', texto: 'Qual é o outro motivo?' }), outro]), caixas = [];
+    function acertar() { v.motivos = caixas.filter(function (x) { return x.checked; }).map(function (x) { return Number(x.value); }); caixas.forEach(function (x) { x.disabled = !x.checked && v.motivos.length >= 3; }); caixaOutro.hidden = v.motivos.indexOf(eu.motivos.length - 1) < 0; conta.textContent = v.motivos.length + ' de 3 motivos selecionados'; }
+    var ops = eu.motivos.map(function (m, i) { var x = el('input', { type: 'checkbox', value: String(i) }); x.checked = v.motivos.indexOf(i) >= 0; x.addEventListener('change', acertar); caixas.push(x); return el('label', { 'class': 'op' }, [x, el('span', { texto: m })]); });
     acertar();
-    mostrar([el('div', { 'class': 'passos', 'aria-hidden': 'true' }, Array.apply(null, Array(eu.quantos + 1)).map(function (_, i) { return el('i', { 'class': i <= passo ? 'on' : '' }); })),
-      passo ? null : el('p', { 'class': 'quem' }, [el('b', { texto: 'Olá, ' + eu.nome }), el('span', { texto: eu.unidade + (eu.setor ? ', ' + eu.setor : '') })]),
-      el('h2', { texto: 'Quem é o ' + nomes[passo] + ' colega que você indica?' }), el('p', { 'class': 'dica', texto: 'Indicação ' + (passo + 1) + ' de ' + eu.quantos + '. As indicações têm o mesmo peso.' }),
-      el('label', { 'class': 'campo', 'for': 'colega', texto: 'Colega' }), sel,
-      el('fieldset', {}, [el('legend', { texto: 'Por quais motivos? Escolha até três.' })].concat(ops, [caixaOutro])),
-      el('div', { 'class': 'acoes' }, [passo ? el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: function () { passo--; escolher(); } }) : null,
-        el('button', { type: 'button', texto: 'Continuar', clique: function () {
-          if (!v.id) return falha('Escolha um colega.'); if (!v.motivos.length) return falha('Escolha pelo menos um motivo.');
-          if (!caixaOutro.hidden && !v.outro.trim()) return falha('Escreva qual é o outro motivo.');
-          passo++; if (passo < eu.quantos) escolher(); else revisar();
-        } })])]);
+    mostrar([passos(passo), el('div', { 'class': 'escolhido' }, rosto(c).concat([el('button', { type: 'button', 'class': 'link', texto: 'Trocar', 'aria-label': 'Trocar o colega indicado', clique: quemE })])),
+      el('h2', { id: 'pergunta', texto: 'Por quais motivos você indica esse colega?' }), el('p', { 'class': 'dica', texto: 'Selecione até três opções.' }),
+      el('fieldset', { 'aria-labelledby': 'pergunta' }, ops.concat([caixaOutro])),
+      el('div', { 'class': 'acoes' }, [conta, el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar }), el('button', { type: 'button', 'class': 'pri', texto: 'Continuar', clique: function () {
+        if (!v.motivos.length) return falha('Selecione pelo menos um motivo.'); if (!completo(v)) return falha('Escreva qual é o outro motivo.');
+        for (var i = 0; i < eu.quantos; i++) if (!completo(votos[i])) { passo = i; return votos[i] && votos[i].id ? porQue() : quemE(); }
+        revisar();
+      } })])]);
   }
+  function voltar() {
+    if (onde === 'conferir') { passo = eu.quantos - 1; return porQue(); } if (onde === 'porque') return quemE();
+    if (passo) { passo--; return votos[passo].id ? porQue() : quemE(); } if (votos[0].id) porQue();
+  }
+  window.addEventListener('popstate', function () { if (!eu || (onde === 'quem' && !passo)) return; history.pushState({ voto: 1 }, ''); if (!enviando) voltar(); }); // o Voltar do celular volta uma etapa, sem perder o voto
 
+  /* ---------- conferir ---------- */
   function revisar() {
-    var ok = el('input', { type: 'checkbox', id: 'ok' }), b = el('button', { type: 'button', texto: 'Enviar voto', clique: function () {
+    onde = 'conferir'; var ok = el('input', { type: 'checkbox', id: 'ok' }), botoes = [], volta = el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar }), b = el('button', { type: 'button', 'class': 'pri', texto: 'Enviar voto', clique: function () {
       falha(''); if (!ok.checked) return falha('Marque a confirmação para enviar.');
-      ocupado(b, true, 'Enviando...'); voltar.disabled = true;
+      ocupado(b, true, 'Enviando...'); enviando = true; botoes.forEach(function (x) { x.disabled = true; });
       chamar('votar', { ponto: quem.ponto, nascimento: quem.nascimento, unidade: quem.unidade, confirmo: true, votos: votos }, function (r) {
-        if (r.jaVotou) return fim('Você já votou', r.erro); if (!r.ok) return falha(r.erro);
-        eu = null; quem = {}; votos = []; fim('Voto registrado!', 'Obrigado pela sua participação! Juntos, vamos reconhecer quem faz a diferença na nossa história.');
-      }, function () { ocupado(b, false, 'Enviar voto'); voltar.disabled = false; });
-    } }), voltar = el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: function () { passo = eu.quantos - 1; escolher(); } });
-    mostrar([el('h2', { texto: 'Confira suas indicações' }), el('p', { 'class': 'dica', texto: 'Depois de enviar, não é possível mudar o voto.' })].concat(votos.map(function (v) {
-      var c = eu.colegas.filter(function (x) { return x.id === v.id; })[0];
-      return el('div', { 'class': 'res' }, [el('b', { texto: c.nome }), el('span', { texto: v.motivos.map(function (i) { return i === eu.motivos.length - 1 ? v.outro.trim() : eu.motivos[i]; }).join('; ') })]);
-    }), [el('label', { 'class': 'op' }, [ok, el('span', { texto: 'Confirmo que fiz minhas indicações considerando o desempenho profissional dos colegas e respeitando as regras da votação.' })]), el('div', { 'class': 'acoes' }, [voltar, b])]));
+        if (r.jaVotou) return fim('Você já votou', r.erro, true); if (!r.ok) return falha(r.erro);
+        quem = {}; votos = []; fim('Voto registrado!', 'Obrigado pela sua participação! Juntos, vamos reconhecer quem faz a diferença na nossa história.', true);
+      }, function () { enviando = false; ocupado(b, false, 'Enviar voto'); botoes.forEach(function (x) { x.disabled = false; }); });
+    } }); botoes.push(volta);
+    mostrar([passos(eu.quantos), el('h2', { texto: 'Confira suas indicações' }), el('p', { 'class': 'dica', texto: 'Depois de enviar, não é possível mudar o voto.' })].concat(votos.map(function (v, i) {
+      var c = pessoa(v.id), alterar = el('button', { type: 'button', 'class': 'link', texto: 'Alterar', 'aria-label': 'Alterar a indicação de ' + c.nome, clique: function () { passo = i; porQue(); } }); botoes.push(alterar);
+      return el('div', { 'class': 'res' }, [el('div', { 'class': 'topo' }, rosto(c).concat([alterar])), el('ul', {}, v.motivos.map(function (m) { return el('li', { texto: m === eu.motivos.length - 1 ? v.outro.trim() : eu.motivos[m] }); }))]);
+    }), [el('label', { 'class': 'op sim' }, [ok, el('span', { texto: 'Confirmo que fiz minhas indicações considerando o desempenho profissional dos colegas e respeitando as regras da votação.' })]), el('div', { 'class': 'acoes' }, [volta, b])]));
   }
 
   chamar('abrir', null, function (p) {
