@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<!-- v1.4 - 23/12/2026 -->
+<!-- v1.5 - 23/12/2026 -->
 <title>Melhores do Ano 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -42,17 +42,27 @@ button{font:700 16px Montserrat,system-ui,Arial,sans-serif;color:inherit;cursor:
 .busca{position:relative}.busca svg{position:absolute;left:16px;top:16px;width:22px;height:22px;stroke:var(--azul);pointer-events:none}.busca input{padding-left:48px;padding-right:52px;margin:0}
 .busca input::-webkit-search-cancel-button{display:none}
 .limpar{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;border-radius:12px;background:none;padding:0}.limpar svg{position:static;width:20px;height:20px;stroke:var(--tinta-2);display:block;margin:auto}
-.sub{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:14px 0 6px;font-weight:700;font-size:15px}
 .link{border:0;background:none;color:var(--azul-2);min-height:44px;padding:0 4px;font-size:15px;text-decoration:underline;text-underline-offset:3px;flex:none}
-.setores{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:0;padding:0}
-.setores button{width:100%;height:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid #cfe0ec;background:#fff;border-radius:14px 0 14px 14px;padding:8px 12px;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
-.setores span{color:var(--tinta-2);font-weight:600;flex:none}
+.abrir{width:100%;min-height:84px;display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--azul);background:var(--claro);border-radius:20px 0 20px 20px;padding:14px 16px;font-size:18px;line-height:1.3}
+.abrir small{display:block;font-size:14px;font-weight:500;color:var(--tinta-2);margin-top:2px}.abrir .ini{background:var(--azul)}.abrir .ini svg{width:22px;height:22px;stroke:#fff}.abrir>svg{width:20px;height:20px;stroke:var(--azul);flex:none}
+body.travado{overflow:hidden}
+.quadro{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--tinta);overflow:hidden;z-index:9}.quadro::backdrop{background:rgba(19,33,46,.55)}
+.quadro .dentro{height:100%;display:flex;flex-direction:column}
+.quadro .alto{padding:10px 16px 14px;border-bottom:1px solid var(--linha);flex:none}.quadro .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.quadro h2{font-size:20px;margin:0}
+.fechar{width:48px;height:48px;flex:none;border:0;background:none;border-radius:14px;padding:0;margin-right:-10px}.fechar svg{width:24px;height:24px;stroke:var(--tinta);display:block;margin:auto}
+.partes{flex:1;min-height:0;display:flex}.parte{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 16px calc(28px + env(safe-area-inset-bottom))}
+.parte h3,.parte .tit{outline:none;font-weight:700;font-size:15px;margin:0;min-height:44px;display:flex;align-items:center;flex:1}.titulo{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.volta{border:0;background:var(--claro);color:var(--azul-2);border-radius:12px 0 12px 12px;min-height:44px;padding:0 14px 0 10px;display:flex;align-items:center;gap:6px;font-size:15px;flex:none}.volta svg{width:16px;height:16px;stroke:currentColor}
+.setores{list-style:none;margin:0;padding:0}.setores li+li{border-top:1px solid var(--linha)}
+.setores button{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;border-radius:12px;padding:8px 6px;line-height:1.3;overflow-wrap:anywhere}
+.setores .nome{flex:1}.setores .n{color:var(--tinta-2);font-weight:600;font-size:14px;flex:none}.setores svg{width:16px;height:16px;stroke:var(--azul);flex:none}
+@media (max-width:719px){.quadro[data-ver=setores] .p-nomes,.quadro[data-ver=nomes] .p-setores{display:none}}
+@media (min-width:720px){.quadro{inset:0;margin:auto;width:min(860px,94vw);height:min(680px,90vh);border-radius:28px 0 28px 28px}.quadro .alto{padding:16px 26px 18px}.p-setores{flex:0 0 300px;background:var(--gelo);border-right:1px solid var(--linha)}.volta{display:none}.setores svg{display:none}.setores [aria-current=true]{background:var(--azul);color:#fff}.setores [aria-current=true] .n{color:#fff}.quadro.sem-setor .p-setores{display:none}}
 .pessoas{list-style:none;margin:0;padding:0}.pessoas li+li{border-top:1px solid var(--linha)}
 .pessoa{width:100%;min-height:64px;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;border-radius:14px;padding:8px 6px}
 .ini{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px 0 13px 13px;background:var(--claro);color:var(--azul-2);font-weight:800;font-size:15px}
 .quem{flex:1;min-width:0;display:block;overflow-wrap:anywhere;line-height:1.3}.quem small{display:block;font-size:14px;font-weight:500;color:var(--tinta-2);margin-top:1px}
 .pessoa svg{width:18px;height:18px;stroke:var(--azul);flex:none}.pessoa:disabled .ini{background:#edf1f5;color:#5f6f7d}.pessoa:disabled{color:#5f6f7d}
-.mais{width:100%;min-height:48px;border:1px solid #cfe0ec;background:#fff;border-radius:14px;color:var(--azul-2);margin-top:8px}
 .vazio{padding:14px 0 4px;color:var(--tinta-2);margin:0}
 .escolhido{display:flex;align-items:center;gap:12px;background:var(--claro);border-radius:18px 0 18px 18px;padding:12px;margin:0 0 18px;font-weight:700}.escolhido .ini{background:var(--azul);color:#fff}
 .op{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 12px;border:1px solid #cfe0ec;border-radius:14px 0 14px 14px;margin-bottom:8px;cursor:pointer;line-height:1.35}
@@ -66,8 +76,8 @@ button{font:700 16px Montserrat,system-ui,Arial,sans-serif;color:inherit;cursor:
 .res ul{margin:8px 0 2px;padding:0 0 0 20px;font-size:15px;color:var(--tinta-2)}.res li::marker{color:var(--verde)}
 .op.sim{margin-top:18px;align-items:flex-start;font-size:15px}
 .fim{text-align:center;padding:18px 0 10px}.fim .dica{margin:0 auto;max-width:26em}.selo{width:76px;height:76px;margin:0 auto 18px;border-radius:24px 0 24px 24px;background:var(--verde);display:grid;place-items:center}.selo svg{width:40px;height:40px;stroke:var(--tinta)}
-@media (hover:hover){.pri:not(:disabled):hover{background:var(--azul-2);border-color:var(--azul-2)}.sec:not(:disabled):hover,.mais:hover,.setores button:hover,.pessoa:not(:disabled):hover,.op:not(:has(:disabled)):hover{background-color:var(--claro)}}
-@media (min-width:600px){main{padding:28px 20px 60px}header{padding:34px 34px 36px;border-radius:32px 0 32px 32px}h1{font-size:40px}.logo{width:230px}.card{padding:30px 32px}.acoes{margin:16px -32px -30px;padding:14px 32px 20px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.setores{grid-template-columns:repeat(3,1fr)}}
+@media (hover:hover){.pri:not(:disabled):hover{background:var(--azul-2);border-color:var(--azul-2)}.sec:not(:disabled):hover,.abrir:hover,.setores button:not([aria-current=true]):hover,.pessoa:not(:disabled):hover,.op:not(:has(:disabled)):hover{background-color:var(--claro)}}
+@media (min-width:600px){main{padding:28px 20px 60px}header{padding:34px 34px 36px;border-radius:32px 0 32px 32px}h1{font-size:40px}.logo{width:230px}.card{padding:30px 32px}.acoes{margin:16px -32px -30px;padding:14px 32px 20px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
 @media (prefers-reduced-motion:no-preference){#tela>*{animation:entra .28s ease-out}@keyframes entra{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
@@ -80,9 +90,9 @@ button{font:700 16px Montserrat,system-ui,Arial,sans-serif;color:inherit;cursor:
 (function () {
   var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxJdsC1XvdVtW-BWzzIitGtQhbeUEIuNNY_B_4S58Rckf4wnXpDgYPzEp-7uNiWqURI/exec';
   var LIMITE = 25000;
-  var tela = document.getElementById('tela'), erro = document.getElementById('erro'), eu = null, quem = {}, votos = [], passo = 0, onde = '', enviando = false;
+  var tela = document.getElementById('tela'), erro = document.getElementById('erro'), eu = null, quem = {}, votos = [], passo = 0, onde = '', enviando = false, quadro = null;
   function ico(d) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); [['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke-width', '2.6'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true']].forEach(function (a) { s.setAttribute(a[0], a[1]); }); p.setAttribute('d', d); s.appendChild(p); return s; }
-  var LUPA = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21', X = 'M6 6l12 12M18 6 6 18', SETA = 'M9 5l7 7-7 7', VISTO = 'M4 12.5l5.2 5.2L20 7';
+  var LUPA = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21', X = 'M6 6l12 12M18 6 6 18', SETA = 'M9 5l7 7-7 7', TRAS = 'M15 5l-7 7 7 7', VISTO = 'M4 12.5l5.2 5.2L20 7';
   function el(tag, attrs, filhos) {
     var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { if (k === 'texto') e.textContent = attrs[k]; else if (k === 'clique') e.addEventListener('click', attrs[k]); else if (attrs[k] !== false) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); });
     (filhos || []).forEach(function (f) { if (f) e.appendChild(f); }); return e;
@@ -151,36 +161,44 @@ button{font:700 16px Montserrat,system-ui,Arial,sans-serif;color:inherit;cursor:
 
   /* ---------- quem ---------- */
   function quemE() {
-    onde = 'quem'; var v = votos[passo] || (votos[passo] = { id: '', motivos: [], outro: '' }), LOTE = 8, limite = LOTE, setor = null;
-    var campo = el('input', { type: 'search', id: 'colega', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', enterkeyhint: 'search', placeholder: 'Nome ou sobrenome' });
-    var limpar = el('button', { type: 'button', 'class': 'limpar', 'aria-label': 'Limpar a busca', hidden: true, clique: function () { campo.value = ''; setor = null; listar(); campo.focus(); } }, [ico(X)]);
-    var aviso = el('span', { role: 'status' }), voltarSetor = el('button', { type: 'button', 'class': 'link', texto: 'Ver todos os setores', clique: function () { setor = null; listar(); } }), lista = el('div');
-    var setores = {}; eu.colegas.forEach(function (c) { var s = c.setor || 'Setor não informado'; (setores[s] = setores[s] || []).push(c); });
-    function linhas(gente) {
-      var ul = el('ul', { 'class': 'pessoas' }, gente.slice(0, limite).map(function (c) {
-        var usado = votos.some(function (x, i) { return i !== passo && x.id === c.id; });
-        return el('li', {}, [el('button', { type: 'button', 'class': 'pessoa', disabled: usado, clique: function () { if (v.id !== c.id) votos[passo] = { id: c.id, motivos: [], outro: '' }; porQue(); } }, rosto(c, usado ? 'Você já indicou' : '').concat(usado ? [] : [ico(SETA)]))]);
-      })), falta = gente.length - limite;
-      lista.appendChild(ul); if (falta > 0) lista.appendChild(el('button', { type: 'button', 'class': 'mais', texto: 'Mostrar mais ' + Math.min(falta, 20), clique: function () { var n = limite; limite += 20; listar(true); lista.querySelectorAll('.pessoa')[n].focus(); } }));
-    }
-    function listar(manter) {
-      if (!manter) limite = LOTE; var t = campo.value.trim(), gente; lista.textContent = ''; limpar.hidden = !campo.value; voltarSetor.hidden = !setor || !!t;
-      if (limpo(t).replace(/[^a-z0-9]/g, '')) {
-        gente = procurar(t); aviso.textContent = gente.length ? gente.length + (gente.length > 1 ? ' colegas encontrados' : ' colega encontrado') : 'Nenhum colega encontrado';
-        if (gente.length) return linhas(gente); return lista.appendChild(el('p', { 'class': 'vazio', texto: 'Confira o nome ou limpe a busca para procurar pelo setor. Aparecem aqui apenas os colegas da sua unidade.' }));
-      }
-      if (setor) { aviso.textContent = setor; return linhas(setores[setor]); }
-      if (eu.colegas.length <= 12) { limite = 12; aviso.textContent = 'Colegas da sua unidade'; return linhas(eu.colegas); }
-      aviso.textContent = 'Ou procure pelo setor';
-      lista.appendChild(el('ul', { 'class': 'setores' }, Object.keys(setores).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).map(function (s) { return el('li', {}, [el('button', { type: 'button', clique: function () { setor = s; listar(); voltarSetor.focus({ preventScroll: true }); caixa.scrollIntoView(); } }, [document.createTextNode(s.replace(/\//g, '/\u200b') + ' '), el('span', { texto: String(setores[s].length) })])]); })));
-    }
-    campo.addEventListener('input', function () { listar(); }); campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') campo.blur(); });
-    campo.addEventListener('focus', function () { if (matchMedia('(pointer:coarse)').matches) setTimeout(function () { caixa.scrollIntoView(); }, 300); }); // o teclado do celular nao cobre os nomes
-    var caixa = el('div', {}, [el('label', { 'class': 'campo', 'for': 'colega', texto: 'Procure pelo nome' }), el('div', { 'class': 'busca' }, [ico(LUPA), campo, limpar])]);
-    listar();
+    onde = 'quem'; if (!votos[passo]) votos[passo] = { id: '', motivos: [], outro: '' };
     mostrar([passos(passo), el('h2', { texto: 'Quem é o ' + ['primeiro', 'segundo', 'terceiro'][passo] + ' colega que você indica?' }), el('p', { 'class': 'dica', texto: passo ? 'As três indicações têm o mesmo peso.' : 'Olá, ' + eu.nome + '! Você está votando pela unidade ' + eu.unidade + '.' }),
-      caixa, el('div', { 'class': 'sub' }, [aviso, voltarSetor]), lista, passo || v.id ? el('div', { 'class': 'acoes' }, [el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar })]) : null]);
+      el('button', { type: 'button', 'class': 'abrir', 'aria-haspopup': 'dialog', clique: abrirQuadro }, [el('span', { 'class': 'ini', 'aria-hidden': 'true' }, [ico(LUPA)]), el('span', { 'class': 'quem' }, [document.createTextNode('Escolher o colega '), el('small', { texto: 'Pelo nome ou pelo setor' })]), ico(SETA)]),
+      passo ? el('div', { 'class': 'acoes' }, [el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar })]) : null]);
   }
+
+  /* ---------- quadro de escolha: no celular, tela cheia (setores e depois nomes); no computador, os dois lado a lado ---------- */
+  function abrirQuadro() {
+    if (quadro) return; var v = votos[passo], TODOS = 'Todos os colegas', setor = null, setores = {}, pequeno = eu.colegas.length <= 12, toque = matchMedia('(pointer:coarse)').matches;
+    eu.colegas.forEach(function (c) { var s = c.setor || 'Setor não informado'; (setores[s] = setores[s] || []).push(c); });
+    var campo = el('input', { type: 'search', id: 'colega', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', enterkeyhint: 'search', placeholder: 'Nome ou sobrenome' });
+    var limpar = el('button', { type: 'button', 'class': 'limpar', 'aria-label': 'Limpar a busca', hidden: true, clique: function () { campo.value = ''; listar(); campo.focus(); } }, [ico(X)]);
+    var titulo = el('h2', { id: 'quadro-titulo', tabindex: '-1', texto: 'Escolha o colega' }), aviso = el('div', { 'class': 'tit', role: 'status', tabindex: '-1' }), lista = el('div'), botoes = {};
+    var volta = el('button', { type: 'button', 'class': 'volta', clique: function () { campo.value = ''; escolherSetor(null); } }, [ico(TRAS), document.createTextNode('Setores')]);
+    var pNomes = el('div', { 'class': 'parte p-nomes' }, [el('div', { 'class': 'titulo' }, [pequeno ? null : volta, aviso]), lista]);
+    function linhaSetor(s, n) { return el('li', {}, [botoes[s] = el('button', { type: 'button', clique: function () { campo.value = ''; escolherSetor(s); } }, [el('span', { 'class': 'nome', texto: s + ' ' }), el('span', { 'class': 'n', texto: String(n) }), ico(SETA)])]); }
+    var pSetores = el('div', { 'class': 'parte p-setores' }, [el('h3', { texto: 'Ou escolha o setor' }), el('ul', { 'class': 'setores' }, [linhaSetor(TODOS, eu.colegas.length)].concat(Object.keys(setores).sort(function (x, y) { return x.localeCompare(y, 'pt-BR'); }).map(function (s) { return linhaSetor(s, setores[s].length); })))]);
+    function escolherSetor(s) { var antes = setor; setor = s; listar(); if (s) aviso.focus({ preventScroll: true }); else if (antes) botoes[antes].focus(); }
+    function listar() {
+      var t = limpo(campo.value).replace(/[^a-z0-9]/g, ''), gente = t ? procurar(campo.value) : setor && setor !== TODOS ? setores[setor] : eu.colegas; lista.textContent = ''; limpar.hidden = !campo.value;
+      quadro.setAttribute('data-ver', t || setor || pequeno ? 'nomes' : 'setores'); Object.keys(botoes).forEach(function (s) { botoes[s].setAttribute('aria-current', String(!t && s === (setor || TODOS))); });
+      aviso.textContent = !t ? (pequeno ? 'Colegas da sua unidade' : setor || TODOS) : gente.length ? gente.length + (gente.length > 1 ? ' colegas encontrados' : ' colega encontrado') : 'Nenhum colega encontrado'; pNomes.scrollTop = 0;
+      if (!gente.length) return lista.appendChild(el('p', { 'class': 'vazio', texto: 'Confira o nome ou procure pelo setor. Aparecem aqui apenas os colegas da sua unidade.' }));
+      lista.appendChild(el('ul', { 'class': 'pessoas' }, gente.map(function (c) {
+        var usado = votos.some(function (x, i) { return i !== passo && x.id === c.id; });
+        return el('li', {}, [el('button', { type: 'button', 'class': 'pessoa', disabled: usado, clique: function () { if (v.id !== c.id) votos[passo] = { id: c.id, motivos: [], outro: '' }; fecharQuadro(); porQue(); } }, rosto(c, usado ? 'Você já indicou' : '').concat(usado ? [] : [ico(SETA)]))]);
+      })));
+    }
+    campo.addEventListener('input', function () { listar(); }); campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); campo.blur(); } });
+    quadro = el('dialog', { 'class': 'quadro' + (pequeno ? ' sem-setor' : ''), 'aria-labelledby': 'quadro-titulo' }, [el('div', { 'class': 'dentro' }, [
+      el('div', { 'class': 'alto' }, [el('div', { 'class': 'linha' }, [titulo, el('button', { type: 'button', 'class': 'fechar', 'aria-label': 'Fechar sem escolher', clique: fecharQuadro }, [ico(X)])]), el('label', { 'class': 'campo', 'for': 'colega', texto: 'Procure pelo nome' }), el('div', { 'class': 'busca' }, [ico(LUPA), campo, limpar])]),
+      el('div', { 'class': 'partes' }, [pSetores, pNomes])])]);
+    quadro.recuar = function () { if (!pequeno && quadro.getAttribute('data-ver') === 'nomes' && innerWidth < 720) { campo.value = ''; return escolherSetor(null); } fecharQuadro(); };
+    quadro.addEventListener('cancel', function (e) { e.preventDefault(); fecharQuadro(); }); quadro.addEventListener('click', function (e) { if (e.target === quadro) fecharQuadro(); });
+    listar(); document.body.appendChild(quadro); document.body.classList.add('travado'); if (quadro.showModal) quadro.showModal(); else quadro.setAttribute('open', '');
+    (toque ? titulo : campo).focus(); // no celular o teclado so abre se a pessoa tocar na busca
+  }
+  function fecharQuadro() { if (!quadro) return; var q = quadro; quadro = null; if (q.close) q.close(); q.remove(); document.body.classList.remove('travado'); }
 
   /* ---------- por que ---------- */
   function porQue() {
@@ -190,20 +208,20 @@ button{font:700 16px Montserrat,system-ui,Arial,sans-serif;color:inherit;cursor:
     function acertar() { v.motivos = caixas.filter(function (x) { return x.checked; }).map(function (x) { return Number(x.value); }); caixas.forEach(function (x) { x.disabled = !x.checked && v.motivos.length >= 3; }); caixaOutro.hidden = v.motivos.indexOf(eu.motivos.length - 1) < 0; conta.textContent = v.motivos.length + ' de 3 motivos selecionados'; }
     var ops = eu.motivos.map(function (m, i) { var x = el('input', { type: 'checkbox', value: String(i) }); x.checked = v.motivos.indexOf(i) >= 0; x.addEventListener('change', acertar); caixas.push(x); return el('label', { 'class': 'op' }, [x, el('span', { texto: m })]); });
     acertar();
-    mostrar([passos(passo), el('div', { 'class': 'escolhido' }, rosto(c).concat([el('button', { type: 'button', 'class': 'link', texto: 'Trocar', 'aria-label': 'Trocar o colega indicado', clique: quemE })])),
+    mostrar([passos(passo), el('div', { 'class': 'escolhido' }, rosto(c).concat([el('button', { type: 'button', 'class': 'link', texto: 'Trocar', 'aria-label': 'Trocar o colega indicado', 'aria-haspopup': 'dialog', clique: abrirQuadro })])),
       el('h2', { id: 'pergunta', texto: 'Por quais motivos você indica esse colega?' }), el('p', { 'class': 'dica', texto: 'Selecione até três opções.' }),
       el('fieldset', { 'aria-labelledby': 'pergunta' }, ops.concat([caixaOutro])),
-      el('div', { 'class': 'acoes' }, [conta, el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar }), el('button', { type: 'button', 'class': 'pri', texto: 'Continuar', clique: function () {
+      el('div', { 'class': 'acoes' }, [conta, passo ? el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar }) : null, el('button', { type: 'button', 'class': 'pri', texto: 'Continuar', clique: function () {
         if (!v.motivos.length) return falha('Selecione pelo menos um motivo.'); if (!completo(v)) return falha('Escreva qual é o outro motivo.');
         for (var i = 0; i < eu.quantos; i++) if (!completo(votos[i])) { passo = i; return votos[i] && votos[i].id ? porQue() : quemE(); }
         revisar();
       } })])]);
   }
   function voltar() {
-    if (onde === 'conferir') { passo = eu.quantos - 1; return porQue(); } if (onde === 'porque') return quemE();
-    if (passo) { passo--; return votos[passo].id ? porQue() : quemE(); } if (votos[0].id) porQue();
+    if (quadro) return quadro.recuar(); if (onde === 'conferir') { passo = eu.quantos - 1; return porQue(); }
+    if (passo) { passo--; return votos[passo].id ? porQue() : quemE(); } if (onde === 'porque') abrirQuadro();
   }
-  window.addEventListener('popstate', function () { if (!eu || (onde === 'quem' && !passo)) return; history.pushState({ voto: 1 }, ''); if (!enviando) voltar(); }); // o Voltar do celular volta uma etapa, sem perder o voto
+  window.addEventListener('popstate', function () { if (!eu || (onde === 'quem' && !passo && !quadro)) return; history.pushState({ voto: 1 }, ''); if (!enviando) voltar(); }); // o Voltar do celular volta uma etapa, sem perder o voto
 
   /* ---------- conferir ---------- */
   function revisar() {
