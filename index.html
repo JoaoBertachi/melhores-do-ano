@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5 - 23/12/2026 -->
+<!-- v1.6 - 23/12/2026 -->
 <title>Melhores do Ano 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@ body.travado{overflow:hidden}
 .setores button{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;border-radius:12px;padding:8px 6px;line-height:1.3;overflow-wrap:anywhere}
 .setores .nome{flex:1}.setores .n{color:var(--tinta-2);font-weight:600;font-size:14px;flex:none}.setores svg{width:16px;height:16px;stroke:var(--azul);flex:none}
 @media (max-width:719px){.quadro[data-ver=setores] .p-nomes,.quadro[data-ver=nomes] .p-setores{display:none}}
-@media (min-width:720px){.quadro{inset:0;margin:auto;width:min(860px,94vw);height:min(680px,90vh);border-radius:28px 0 28px 28px}.quadro .alto{padding:16px 26px 18px}.p-setores{flex:0 0 300px;background:var(--gelo);border-right:1px solid var(--linha)}.volta{display:none}.setores svg{display:none}.setores [aria-current=true]{background:var(--azul);color:#fff}.setores [aria-current=true] .n{color:#fff}.quadro.sem-setor .p-setores{display:none}}
+@media (min-width:720px){.quadro{inset:0;margin:auto;width:min(860px,94vw);height:min(680px,90vh);border-radius:28px 0 28px 28px}.quadro .alto{padding:16px 26px 18px}.p-setores{flex:0 0 300px;background:var(--gelo);border-right:1px solid var(--linha)}.volta{display:none}.setores svg{display:none}.setores [aria-current=true]{background:var(--azul);color:#fff}.setores [aria-current=true] .n{color:#fff}}
 .pessoas{list-style:none;margin:0;padding:0}.pessoas li+li{border-top:1px solid var(--linha)}
 .pessoa{width:100%;min-height:64px;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;border-radius:14px;padding:8px 6px}
 .ini{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px 0 13px 13px;background:var(--claro);color:var(--azul-2);font-weight:800;font-size:15px}
@@ -169,20 +169,23 @@ body.travado{overflow:hidden}
 
   /* ---------- quadro de escolha: no celular, tela cheia (setores e depois nomes); no computador, os dois lado a lado ---------- */
   function abrirQuadro() {
-    if (quadro) return; var v = votos[passo], TODOS = 'Todos os colegas', setor = null, setores = {}, pequeno = eu.colegas.length <= 12, toque = matchMedia('(pointer:coarse)').matches;
+    if (quadro) return; var v = votos[passo], setor = null, setores = {}, toque = matchMedia('(pointer:coarse)').matches;
     eu.colegas.forEach(function (c) { var s = c.setor || 'Setor não informado'; (setores[s] = setores[s] || []).push(c); });
     var campo = el('input', { type: 'search', id: 'colega', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', enterkeyhint: 'search', placeholder: 'Nome ou sobrenome' });
     var limpar = el('button', { type: 'button', 'class': 'limpar', 'aria-label': 'Limpar a busca', hidden: true, clique: function () { campo.value = ''; listar(); campo.focus(); } }, [ico(X)]);
     var titulo = el('h2', { id: 'quadro-titulo', tabindex: '-1', texto: 'Escolha o colega' }), aviso = el('div', { 'class': 'tit', role: 'status', tabindex: '-1' }), lista = el('div'), botoes = {};
     var volta = el('button', { type: 'button', 'class': 'volta', clique: function () { campo.value = ''; escolherSetor(null); } }, [ico(TRAS), document.createTextNode('Setores')]);
-    var pNomes = el('div', { 'class': 'parte p-nomes' }, [el('div', { 'class': 'titulo' }, [pequeno ? null : volta, aviso]), lista]);
+    var pNomes = el('div', { 'class': 'parte p-nomes' }, [el('div', { 'class': 'titulo' }, [volta, aviso]), lista]);
     function linhaSetor(s, n) { return el('li', {}, [botoes[s] = el('button', { type: 'button', clique: function () { campo.value = ''; escolherSetor(s); } }, [el('span', { 'class': 'nome', texto: s + ' ' }), el('span', { 'class': 'n', texto: String(n) }), ico(SETA)])]); }
-    var pSetores = el('div', { 'class': 'parte p-setores' }, [el('h3', { texto: 'Ou escolha o setor' }), el('ul', { 'class': 'setores' }, [linhaSetor(TODOS, eu.colegas.length)].concat(Object.keys(setores).sort(function (x, y) { return x.localeCompare(y, 'pt-BR'); }).map(function (s) { return linhaSetor(s, setores[s].length); })))]);
+    var pSetores = el('div', { 'class': 'parte p-setores' }, [el('h3', { texto: 'Ou escolha o setor' }), el('ul', { 'class': 'setores' }, Object.keys(setores).sort(function (x, y) { return x.localeCompare(y, 'pt-BR'); }).map(function (s) { return linhaSetor(s, setores[s].length); }))]);
     function escolherSetor(s) { var antes = setor; setor = s; listar(); if (s) aviso.focus({ preventScroll: true }); else if (antes) botoes[antes].focus(); }
     function listar() {
-      var t = limpo(campo.value).replace(/[^a-z0-9]/g, ''), gente = t ? procurar(campo.value) : setor && setor !== TODOS ? setores[setor] : eu.colegas; lista.textContent = ''; limpar.hidden = !campo.value;
-      quadro.setAttribute('data-ver', t || setor || pequeno ? 'nomes' : 'setores'); Object.keys(botoes).forEach(function (s) { botoes[s].setAttribute('aria-current', String(!t && s === (setor || TODOS))); });
-      aviso.textContent = !t ? (pequeno ? 'Colegas da sua unidade' : setor || TODOS) : gente.length ? gente.length + (gente.length > 1 ? ' colegas encontrados' : ' colega encontrado') : 'Nenhum colega encontrado'; pNomes.scrollTop = 0;
+      var t = limpo(campo.value).replace(/[^a-z0-9]/g, ''), gente = t ? procurar(campo.value) : setor ? setores[setor] : null; // sem setor e sem busca, nenhum nome aparece
+      lista.textContent = ''; limpar.hidden = !campo.value;
+      quadro.setAttribute('data-ver', gente ? 'nomes' : 'setores'); Object.keys(botoes).forEach(function (s) { botoes[s].setAttribute('aria-current', String(!t && s === setor)); });
+      pNomes.scrollTop = 0;
+      if (!gente) { aviso.textContent = 'Colegas'; return lista.appendChild(el('p', { 'class': 'vazio', texto: 'Escolha um setor ao lado ou procure pelo nome.' })); }
+      aviso.textContent = !t ? setor : gente.length ? gente.length + (gente.length > 1 ? ' colegas encontrados' : ' colega encontrado') : 'Nenhum colega encontrado';
       if (!gente.length) return lista.appendChild(el('p', { 'class': 'vazio', texto: 'Confira o nome ou procure pelo setor. Aparecem aqui apenas os colegas da sua unidade.' }));
       lista.appendChild(el('ul', { 'class': 'pessoas' }, gente.map(function (c) {
         var usado = votos.some(function (x, i) { return i !== passo && x.id === c.id; });
@@ -190,10 +193,10 @@ body.travado{overflow:hidden}
       })));
     }
     campo.addEventListener('input', function () { listar(); }); campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); campo.blur(); } });
-    quadro = el('dialog', { 'class': 'quadro' + (pequeno ? ' sem-setor' : ''), 'aria-labelledby': 'quadro-titulo' }, [el('div', { 'class': 'dentro' }, [
+    quadro = el('dialog', { 'class': 'quadro', 'aria-labelledby': 'quadro-titulo' }, [el('div', { 'class': 'dentro' }, [
       el('div', { 'class': 'alto' }, [el('div', { 'class': 'linha' }, [titulo, el('button', { type: 'button', 'class': 'fechar', 'aria-label': 'Fechar sem escolher', clique: fecharQuadro }, [ico(X)])]), el('label', { 'class': 'campo', 'for': 'colega', texto: 'Procure pelo nome' }), el('div', { 'class': 'busca' }, [ico(LUPA), campo, limpar])]),
       el('div', { 'class': 'partes' }, [pSetores, pNomes])])]);
-    quadro.recuar = function () { if (!pequeno && quadro.getAttribute('data-ver') === 'nomes' && innerWidth < 720) { campo.value = ''; return escolherSetor(null); } fecharQuadro(); };
+    quadro.recuar = function () { if (quadro.getAttribute('data-ver') === 'nomes' && innerWidth < 720) { campo.value = ''; return escolherSetor(null); } fecharQuadro(); };
     quadro.addEventListener('cancel', function (e) { e.preventDefault(); fecharQuadro(); }); quadro.addEventListener('click', function (e) { if (e.target === quadro) fecharQuadro(); });
     listar(); document.body.appendChild(quadro); document.body.classList.add('travado'); if (quadro.showModal) quadro.showModal(); else quadro.setAttribute('open', '');
     (toque ? titulo : campo).focus(); // no celular o teclado so abre se a pessoa tocar na busca
