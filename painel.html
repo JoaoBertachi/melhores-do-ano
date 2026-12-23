@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Painel: Melhores do Ano 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0071b9;--azul-2:#005a94;--claro:#e6f2fa;--verde:#67bd45;--tinta:#13212e;--tinta-2:#4d5d6c;--gelo:#f3f7fb;--linha:#dbe6ef;--trilho:#e6edf3}
+*{box-sizing:border-box}body{margin:0;background:var(--gelo);color:var(--tinta);font:500 14px/1.45 Montserrat,system-ui,Arial,sans-serif;padding:16px}
+h2{font-size:16px;margin:0 0 2px;font-weight:800}.sub{color:var(--tinta-2);margin:0 0 14px;font-size:13px}
+.topo{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}.topo label{font-weight:700}
+select{font:600 14px Montserrat,system-ui,Arial,sans-serif;min-height:44px;border-radius:12px;padding:8px 14px;border:2px solid #7f93a5;background:#fff;color:var(--tinta)}select{min-width:290px;max-width:100%}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.estado{margin-left:auto;color:var(--tinta-2);font-size:13px;text-align:right}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:20px 0 20px 20px;padding:16px 18px;min-width:0}.num b{display:block;font-size:32px;line-height:1.15;font-weight:800}.num span{color:var(--tinta-2);font-size:13px;font-weight:600}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.larga{grid-column:1/-1}@media (max-width:760px){.grade{grid-template-columns:1fr}.estado{margin:0;text-align:left}}
+.barras{list-style:none;margin:0;padding:0}.barras li{padding:7px 0}.lin{display:flex;justify-content:space-between;gap:12px;font-weight:600}.lin span:last-child{flex:none;color:var(--tinta-2)}.lin small{font-weight:500;color:var(--tinta-2);font-size:12px}
+.trilho{height:10px;background:var(--trilho);border-radius:0 4px 4px 0;margin-top:5px}.trilho i{display:block;height:100%;background:var(--azul);border-radius:0 4px 4px 0;min-width:0}
+ol.pos{list-style:none;margin:0;padding:0}ol.pos li{display:flex;gap:10px;align-items:center;padding:6px 0}ol.pos li+li{border-top:1px solid var(--linha)}.p{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:10px 0 10px 10px;background:var(--claro);color:var(--azul-2);font-weight:800}
+.q{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}.q small{display:block;font-weight:500;color:var(--tinta-2);font-size:12px}.v{flex:none;font-weight:700;text-align:right}.v small{display:block;color:#8a4b00;font-size:12px;font-weight:700}
+.vazio{color:var(--tinta-2);margin:0}
+[hidden]{display:none!important}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{max-width:1480px;margin:0 auto}h1{font-size:22px;margin:0 auto 0 0;font-weight:800;letter-spacing:-.01em}
+button{font:700 14px Montserrat,system-ui,Arial,sans-serif;min-height:44px;border-radius:12px;padding:8px 18px;border:2px solid var(--azul);background:var(--azul);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--azul-2);border-color:#b9d6ea}button.perigo{background:#b3261e;border-color:#b3261e}button:disabled{opacity:.65;cursor:wait}
+@media (hover:hover){button:hover{background:var(--azul-2)}button.sec:hover{background:var(--claro)}button.perigo:hover{background:#8f1414}}
+input{width:100%;font:600 16px Montserrat,system-ui,Arial,sans-serif;min-height:50px;border-radius:12px;padding:8px 14px;border:2px solid #7f93a5;background:#fff;color:var(--tinta);margin:6px 0 14px}
+.entrada{max-width:420px;margin:8vh auto 0}.entrada h1{margin-bottom:6px}.entrada button{width:100%;min-height:50px;font-size:16px}.erro{background:#fdecec;color:#8f1414;border-radius:12px 0 12px 12px;padding:10px 14px;margin:0 0 14px;font-weight:600}
+dialog{border:0;border-radius:24px 0 24px 24px;padding:24px;width:min(440px,92vw);color:var(--tinta)}dialog::backdrop{background:rgba(19,33,46,.6)}dialog .bt{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.legenda{margin:2px 0 18px;font-size:14px;position:relative}.palco h2{font-size:22px;position:relative}.rodape{display:flex;justify-content:flex-end;margin-top:16px}
+/* chaveamento */
+.palco{position:relative;overflow:hidden;background:var(--azul-2);color:#fff;border-radius:32px 0 32px 32px;padding:22px 22px 26px;margin-bottom:12px}.palco>svg{position:absolute;width:420px;right:-90px;bottom:-150px;fill:#fff;fill-opacity:.05}
+.fases{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;position:relative}.fases li{flex:1 1 200px;border-top:4px solid rgba(255,255,255,.35);padding-top:8px;font-size:13px;line-height:1.35}.fases b{display:block;font-size:15px}.fases .agora{border-color:#fff}.fases .feito{border-color:var(--verde)}
+.chave{position:relative;display:grid;gap:14px}.lado{display:grid;gap:14px;align-content:stretch}.ramo{display:flex;flex-direction:column}
+.time,.vaga,.trofeu{background:#fff;color:var(--tinta);min-width:0}.time{border-radius:16px 0 16px 16px;padding:10px 12px}.time h3{margin:0 0 4px;font-size:12.5px;line-height:1.25;color:var(--azul-2);font-weight:800}
+.time ol{list-style:none;margin:0;padding:0}.time li{display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.25;font-weight:600;padding:4px 0}.time li+li{border-top:1px solid var(--linha)}.time li span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.time li span:last-child{flex:none;font-weight:800;font-variant-numeric:tabular-nums}
+.time li.passou{color:var(--azul-2);font-weight:800}.time li.passou span:first-child:before{content:"";display:inline-block;width:9px;height:9px;border-radius:4px 0 4px 4px;background:var(--verde);margin-right:6px}.time li.caiu{color:var(--tinta-2);font-weight:500}.time p{margin:0;font-size:13px;color:var(--tinta-2)}
+.vaga{border-radius:14px 0 14px 14px;padding:10px 12px;font-weight:800;font-size:14px;line-height:1.25;overflow-wrap:anywhere;margin:14px 0 0 18px;position:relative;border-left:6px solid var(--verde)}.vaga small{display:block;font-weight:600;font-size:12px;color:var(--tinta-2);margin-top:2px}.vaga.vazia{background:none;color:#fff;border:2px dashed rgba(255,255,255,.55);font-weight:600;font-size:13px}.vaga:before{content:"";position:absolute;left:24px;top:-16px;height:14px;border-left:2px solid rgba(255,255,255,.6)}
+.trofeu{border-radius:26px 0 26px 26px;padding:20px 18px;text-align:center;align-self:center;position:relative}.trofeu .eco{width:52px;fill:var(--verde);display:block;margin:0 auto 10px}.trofeu .rot{font-size:13px;font-weight:700;color:var(--tinta-2)}.trofeu .nome{display:block;font-size:22px;line-height:1.15;font-weight:800;margin:4px 0;overflow-wrap:anywhere}.trofeu .barras{text-align:left;margin-top:12px;font-size:13px}.trofeu .barras li{padding:5px 0}.trofeu p{margin:6px 0 0;font-size:13px;color:var(--tinta-2)}
+@media (min-width:640px) and (max-width:1039px){.lado{grid-template-columns:1fr 1fr}}@media (max-width:1039px){.trofeu{order:-1;width:100%;max-width:460px;justify-self:center}}
+@media (min-width:1040px){.chave{grid-template-columns:minmax(0,1fr) minmax(210px,.52fr) minmax(0,1fr);gap:44px}.lado{grid-template-rows:repeat(4,1fr)}.ramo{flex-direction:row;align-items:center;gap:26px;position:relative}.dir .ramo{flex-direction:row-reverse}.time{flex:1.25}.vaga{flex:1;margin:0;min-height:58px;display:flex;flex-direction:column;justify-content:center}
+.vaga:before{top:50%;left:auto;right:100%;height:0;width:26px;border:0;border-top:2px solid rgba(255,255,255,.6)}.vaga:not(.vazia):before{margin-right:6px;width:20px}.dir .vaga:before{right:auto;left:100%;margin:0;width:26px}.dir .vaga:not(.vazia){border-left:0;border-right:6px solid var(--verde)}.dir .vaga:not(.vazia):before{margin-left:6px;width:20px}
+.ramo:after{content:"";position:absolute;top:50%;left:100%;width:22px;border-top:2px solid rgba(255,255,255,.6)}.dir .ramo:after{left:auto;right:100%}
+.lado{position:relative}.lado:after{content:"";position:absolute;left:calc(100% + 20px);top:calc((100% - 42px)/8);bottom:calc((100% - 42px)/8);border-left:2px solid rgba(255,255,255,.6)}.dir:after{left:auto;right:calc(100% + 20px)}
+.trofeu:before,.trofeu:after{content:"";position:absolute;top:50%;width:22px;border-top:2px solid rgba(255,255,255,.6)}.trofeu:before{right:100%}.trofeu:after{left:100%}}
+</style>
+</head>
+<body>
+<main>
+<section class="card entrada" id="entrada" hidden><h1>Painel de resultados</h1><p class="sub">Melhores do Ano 2026. Digite a senha que você recebeu.</p><p class="erro" id="erro" role="alert" hidden></p><form id="form" novalidate><label for="senha"><b>Senha</b></label><input type="password" id="senha" autocomplete="off"><button type="submit" id="abrir">Abrir painel</button></form></section>
+<div id="painel" hidden>
+<div class="topo"><h1 id="titulo">Melhores do Ano 2026</h1><label for="unidade">Unidade</label><select id="unidade"></select><button type="button" class="sec" id="atualizar" hidden>Atualizar</button></div>
+<p class="sub" id="estado" role="status"></p>
+<div id="corpo"></div>
+<div class="rodape" id="rodape" hidden><button type="button" class="sec" id="zerar">Zerar votação</button></div>
+</div>
+</main>
+<dialog id="caixa" aria-labelledby="caixa-t"><h2 id="caixa-t">Zerar a votação?</h2><p class="sub">Todos os votos das três fases e os finalistas serão apagados, e todos poderão votar de novo. Uma cópia fica guardada na planilha.</p><p class="erro" id="erro2" role="alert" hidden></p>
+<form id="form2" novalidate><label for="senha2"><b>Senha para zerar</b></label><input type="password" id="senha2" autocomplete="off"><label for="palavra"><b>Digite ZERAR para confirmar</b></label><input type="text" id="palavra" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="bt"><button type="button" class="sec" id="desistir">Cancelar</button><button type="submit" class="perigo" id="apagar">Apagar os votos</button></div></form></dialog>
+<script>
+(function () {
+  var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxJdsC1XvdVtW-BWzzIitGtQhbeUEIuNNY_B_4S58Rckf4wnXpDgYPzEp-7uNiWqURI/exec';
+  var D = "@@DADOS@@", web = typeof D === 'string', senha = '', NOMES = ['', 'Indicações', 'Final da unidade', 'Final da rede']; // na planilha os dados ja vem no lugar do texto
+  function id(x) { return document.getElementById(x); }
+  var corpo = id('corpo'), sel = id('unidade');
+  function el(t, c, f) { var e = document.createElement(t); if (c) e.className = c; (Array.isArray(f) ? f : [f]).forEach(function (x) { if (x !== undefined && x !== null) e.appendChild(typeof x === 'object' ? x : document.createTextNode(String(x))); }); return e; }
+  function eco(c) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 150 190'); s.setAttribute('aria-hidden', 'true'); if (c) s.setAttribute('class', c); s.innerHTML = '<path d="M0 0A47 47 0 0 1 0 94Z"/><path d="M103 0L150 0L150 47A47 47 0 0 1 103 94A47 47 0 0 1 56 47A47 47 0 0 1 103 0Z"/><path d="M47 95A47 47 0 0 1 94 142A47 47 0 0 1 47 189L0 189L0 142A47 47 0 0 1 47 95Z"/><path d="M150 95A47 47 0 0 0 150 189Z"/>'; return s; }
+  function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
+  function votos(n) { return n + (n === 1 ? ' voto' : ' votos'); }
+  function card(titulo, sub, conteudo, larga) { return el('section', 'card' + (larga ? ' larga' : ''), [el('h2', '', titulo), el('p', 'sub', sub), conteudo]); }
+  function numero(v, t) { return el('div', 'card num', [el('b', '', v), el('span', '', t)]); }
+  function barras(itens) { // [nome, valor de 0 a 100, texto]
+    return el('ul', 'barras', itens.map(function (x) { var i = el('i'); i.style.width = x[1] + '%'; var li = el('li', '', [el('div', 'lin', [el('span', '', x[0]), el('span', '', x[2])]), el('div', 'trilho', i)]); li.title = x[0] + ': ' + x[2]; return li; }));
+  }
+  function posicoes(l) { return el('ol', 'pos', l.map(function (s) { return el('li', '', [el('span', 'p', s.pos + 'º'), el('span', 'q', [s.nome, el('small', '', s.setor || 'Setor não informado')]), el('span', 'v', [votos(s.votos), s.empate ? el('small', '', 'Empate') : null])]); })); }
+  function vazio(t) { return el('p', 'vazio', t); }
+  function situacao(n) { var f = D.fases.filter(function (x) { return x.fase === n; })[0]; return !f ? 'Data a definir' : f.situacao === 'aberta' ? 'Aberta até ' + f.fim : f.situacao === 'antes' ? 'Começa em ' + f.inicio : 'Encerrada em ' + f.fim; }
+  function encerrada(n) { return D.fases.some(function (x) { return x.fase === n && x.situacao === 'depois'; }); }
+
+  /* ---------- chaveamento: finalistas de cada unidade > representante > vencedor ---------- */
+  function time(u) {
+    var F = u.finalistas, R = u.representante.map(function (x) { return x.nome; }), definido = R.length && !u.representante.some(function (x) { return x.decidir; });
+    if (!F.length) { var t = u.top.filter(function (s) { return s.pos <= 3; }).slice(0, 5); return el('div', 'time', [el('h3', '', u.nome), t.length ? el('ol', '', t.map(function (s) { return el('li', '', [el('span', '', s.nome), el('span', '', s.votos)]); })) : el('p', '', 'Ainda não há votos.')]); }
+    return el('div', 'time', [el('h3', '', u.nome), el('ol', '', F.map(function (s) { var p = definido && R.indexOf(s.nome) >= 0; return el('li', p ? 'passou' : definido ? 'caiu' : '', [el('span', '', [s.nome, p ? el('span', 'so-leitor', ' (representante)') : null]), el('span', '', s.decidir ? 'empate' : s.votos)]); }))]);
+  }
+  function vaga(u) {
+    var R = u.representante; if (!R.length) return el('div', 'vaga vazia', 'Representante a definir'); if (R.some(function (x) { return x.decidir; })) return el('div', 'vaga vazia', 'Empate: a comissão decide');
+    return el('div', 'vaga', [R[0].nome, D.fase === 3 ? el('small', '', votos(R[0].votos) + ' na final') : null]);
+  }
+  function trofeu() {
+    var V = D.vencedor, L = []; D.unidades.forEach(function (u) { u.representante.forEach(function (x) { if (!x.decidir) L.push(x); }); }); L.sort(function (a, b) { return b.votos - a.votos || a.nome.localeCompare(b.nome); });
+    var f = [eco('eco'), el('span', 'rot', 'Melhor do Ano da rede')], maior = L.length && L[0].votos || 1;
+    if (V.length === 1 && !V[0].decidir) f.push(el('b', 'nome', V[0].nome), el('p', '', V[0].unidade + ', ' + votos(V[0].votos)));
+    else f.push(el('b', 'nome', V.length ? 'Empate' : 'A definir'), el('p', '', V.length ? 'A comissão decide entre ' + V.map(function (x) { return x.nome; }).join(' e ') + '.' : D.fase === 3 ? situacao(3) + '.' : 'Final da rede: ' + situacao(3).charAt(0).toLowerCase() + situacao(3).slice(1) + '.'));
+    if (D.fase === 3 && L.length) f.push(barras(L.map(function (x) { return [x.nome, 100 * x.votos / maior, x.votos]; }))); return el('div', 'trofeu', f);
+  }
+  function palco() {
+    function lado(c, l) { return el('div', 'lado ' + c, l.map(function (u) { return el('div', 'ramo', [time(u), vaga(u)]); })); }
+    var U = D.unidades, m = Math.ceil(U.length / 2), algum = U.some(function (u) { return u.finalistas.length; });
+    return el('section', 'palco', [eco(), el('h2', '', 'Caminho até a final'), el('p', 'legenda', algum ? 'Votos da final de cada unidade ao lado dos finalistas.' : 'Por enquanto, os mais indicados de cada unidade. Os finalistas são definidos no fim da fase 1.'),
+      el('ol', 'fases', [1, 2, 3].map(function (n) { return el('li', n === D.fase && !encerrada(n) ? 'agora' : encerrada(n) ? 'feito' : '', [el('b', '', n + '. ' + NOMES[n]), situacao(n)]); })), el('div', 'chave', [lado('esq', U.slice(0, m)), trofeu(), lado('dir', U.slice(m))])]);
+  }
+
+  function desenhar() {
+    var u = sel.value, f = D.fase, U = D.unidades.filter(function (x) { return !u || x.nome === u; }), total = 0, foram = 0, indicados = 0, M = {};
+    U.forEach(function (x) { total += x.total; foram += x.votaram[f]; indicados += x.indicados; Object.keys(x.motivos).forEach(function (k) { M[k] = (M[k] || 0) + x.motivos[k]; }); });
+    var motivos = Object.keys(M).map(function (k) { return [k, M[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'); }), maior = motivos.length ? motivos[0][1] : 1;
+    corpo.textContent = ''; if (!u) corpo.appendChild(palco());
+    corpo.appendChild(el('div', 'numeros', [numero(foram, (foram === 1 ? 'pessoa já votou' : 'pessoas já votaram') + ' nesta fase'), numero(pct(foram, total) + '%', 'de participação'), numero(total - foram, 'ainda não votaram'), numero(indicados, indicados === 1 ? 'colega indicado na fase 1' : 'colegas indicados na fase 1')]));
+    var g = el('div', 'grade'); corpo.appendChild(g);
+    if (u) {
+      if (U[0].finalistas.length) { var F = U[0].finalistas, topo = Math.max.apply(null, F.map(function (x) { return x.votos; })) || 1; g.appendChild(card('Final da unidade', 'Votos de cada finalista. ' + situacao(2) + '.', barras(F.map(function (x) { return [x.nome, 100 * x.votos / topo, x.decidir ? 'Empate: a comissão decide' : votos(x.votos)]; })), true)); }
+      g.appendChild(card('Mais indicados na fase 1', U[0].indicados > U[0].top.length ? 'Primeiras ' + U[0].top.length + ' pessoas. A lista completa fica na planilha.' : 'Indicações recebidas na unidade.', U[0].top.length ? posicoes(U[0].top) : vazio('Ainda não há votos nesta unidade.')));
+      var S = U[0].setores; g.appendChild(card('Participação por setor', 'Quem já votou nesta fase, em cada setor.', barras(Object.keys(S).sort(function (a, b) { return pct(S[b][f], S[b][0]) - pct(S[a][f], S[a][0]) || a.localeCompare(b, 'pt-BR'); }).map(function (k) { return [k, pct(S[k][f], S[k][0]), S[k][f] + ' de ' + S[k][0]]; }))));
+    } else g.appendChild(card('Participação por unidade', 'Quem já votou nesta fase, em cada unidade.', barras(U.map(function (x) { return [x.nome, pct(x.votaram[f], x.total), x.votaram[f] + ' de ' + x.total + ' (' + pct(x.votaram[f], x.total) + '%)']; }))));
+    g.appendChild(card('Motivos mais citados', 'Quantas vezes cada motivo foi escolhido na fase 1.', motivos.length ? barras(motivos.map(function (x) { return [x[0], 100 * x[1] / maior, x[1]]; })) : vazio('Ainda não há votos.'), !!u));
+  }
+  function mostrar(aviso) {
+    if (!sel.options.length) { sel.appendChild(new Option('Todas as unidades', '')); D.unidades.forEach(function (x) { sel.appendChild(new Option(x.nome, x.nome)); }); }
+    id('entrada').hidden = true; id('painel').hidden = false; id('atualizar').hidden = id('rodape').hidden = !web;
+    id('estado').textContent = (aviso ? aviso + ' ' : '') + 'Fase ' + D.fase + ', ' + NOMES[D.fase].toLowerCase() + ': ' + situacao(D.fase).charAt(0).toLowerCase() + situacao(D.fase).slice(1) + '. Dados de ' + D.hora + '. ' + (web ? 'Atualiza sozinho a cada minuto.' : 'Para atualizar, abra o painel de novo pelo menu.'); desenhar();
+  }
+  sel.addEventListener('change', desenhar);
+
+  /* ---------- pagina com senha ---------- */
+  function chamar(acao, dados) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 30000); return fetch(SERVIDOR, { method: 'POST', credentials: 'omit', signal: c.signal, body: JSON.stringify({ acao: acao, dados: dados }) }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return { ok: false, rede: true, erro: 'Não foi possível falar com o servidor. Verifique a internet e tente de novo.' }; }).then(function (r) { clearTimeout(t); return r; }); }
+  function falha(onde, t) { id(onde).textContent = t; id(onde).hidden = !t; }
+  function ocupado(b, sim, t) { id(b).disabled = sim; id(b).textContent = t; }
+  function buscar(aviso) {
+    return chamar('painel', { senha: senha }).then(function (r) {
+      if (r.ok) { D = r; mostrar(aviso); return true; }
+      if (typeof D === 'object' && r.rede) { id('estado').textContent = 'Sem conexão. Mostrando os dados de ' + D.hora + '.'; return false; }
+      senha = ''; id('painel').hidden = true; id('entrada').hidden = false; falha('erro', r.erro); id('senha').focus(); return false;
+    });
+  }
+  id('form').addEventListener('submit', function (e) { e.preventDefault(); falha('erro', ''); senha = id('senha').value.trim(); if (!senha) return falha('erro', 'Digite a senha.'); ocupado('abrir', true, 'Abrindo...'); buscar().then(function (ok) { ocupado('abrir', false, 'Abrir painel'); if (ok) { id('senha').value = ''; id('titulo').tabIndex = -1; id('titulo').focus(); } }); });
+  id('atualizar').addEventListener('click', function () { ocupado('atualizar', true, 'Atualizando...'); buscar().then(function () { ocupado('atualizar', false, 'Atualizar'); }); });
+  function fechar() { id('senha2').value = id('palavra').value = ''; falha('erro2', ''); if (id('caixa').open) id('caixa').close(); }
+  id('zerar').addEventListener('click', function () { fechar(); id('caixa').showModal(); }); id('desistir').addEventListener('click', fechar); id('caixa').addEventListener('close', fechar);
+  id('form2').addEventListener('submit', function (e) {
+    e.preventDefault(); falha('erro2', ''); if (!id('senha2').value.trim()) return falha('erro2', 'Digite a senha para zerar.'); if (id('palavra').value.trim() !== 'ZERAR') return falha('erro2', 'Digite ZERAR, em letras maiúsculas, para confirmar.'); ocupado('apagar', true, 'Apagando...');
+    chamar('zerar', { senha: senha, senhaZerar: id('senha2').value.trim(), palavra: 'ZERAR' }).then(function (r) { ocupado('apagar', false, 'Apagar os votos'); if (!r.ok) return falha('erro2', r.rede ? 'Sem resposta do servidor. Feche esta janela e atualize o painel para ver se a votação foi zerada.' : r.erro); fechar(); buscar('Votação zerada: ' + votos(r.apagados) + (r.apagados === 1 ? ' apagado.' : ' apagados.')); });
+  });
+  if (!web) mostrar(); else { id('entrada').hidden = false; id('senha').focus(); setInterval(function () { if (senha && !document.hidden && !id('caixa').open && !id('painel').hidden) buscar(); }, 60000); }
+})();
+</script>
+</body>
+</html>

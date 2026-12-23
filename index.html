@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<!-- v1.6 - 23/12/2026 -->
+<!-- v2.0 - 23/12/2026 -->
 <title>Melhores do Ano 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -75,8 +75,16 @@ body.travado{overflow:hidden}
 .res{border:1px solid #cfe0ec;border-radius:18px 0 18px 18px;padding:12px;margin:0 0 10px}.res .topo{display:flex;align-items:center;gap:12px;font-weight:700}
 .res ul{margin:8px 0 2px;padding:0 0 0 20px;font-size:15px;color:var(--tinta-2)}.res li::marker{color:var(--verde)}
 .op.sim{margin-top:18px;align-items:flex-start;font-size:15px}
+.dados{margin:12px 0 0;font-size:14px;color:var(--tinta-2)}.dados summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--azul-2);text-decoration:underline;text-underline-offset:3px}.dados p{margin:0 0 8px}
 .fim{text-align:center;padding:18px 0 10px}.fim .dica{margin:0 auto;max-width:26em}.selo{width:76px;height:76px;margin:0 auto 18px;border-radius:24px 0 24px 24px;background:var(--verde);display:grid;place-items:center}.selo svg{width:40px;height:40px;stroke:var(--tinta)}
-@media (hover:hover){.pri:not(:disabled):hover{background:var(--azul-2);border-color:var(--azul-2)}.sec:not(:disabled):hover,.abrir:hover,.setores button:not([aria-current=true]):hover,.pessoa:not(:disabled):hover,.op:not(:has(:disabled)):hover{background-color:var(--claro)}}
+.caminho{list-style:none;display:flex;margin:0 0 20px;padding:0;font-size:13px;font-weight:700;line-height:1.25;color:var(--tinta-2)}.caminho li{flex:1;position:relative;text-align:center;padding:0 4px}
+.caminho i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border-radius:12px 0 12px 12px;background:#e3ebf2;color:var(--tinta-2);font-style:normal;font-weight:800;position:relative;z-index:1}.caminho i svg{width:18px;height:18px;stroke:var(--tinta)}
+.caminho li+li:before{content:"";position:absolute;top:16px;right:50%;width:100%;height:3px;background:#d5e1ec}.caminho .feito i{background:var(--verde)}.caminho .feito+li:before{background:var(--verde)}.caminho .agora{color:var(--azul-2)}.caminho .agora i{background:var(--azul);color:#fff}
+.finalistas{display:grid;gap:10px}.final{display:flex;align-items:center;gap:14px;min-height:88px;padding:14px 16px;border:2px solid #cfe0ec;border-radius:22px 0 22px 22px;cursor:pointer;font-weight:700;font-size:18px;position:relative}.final .ini{width:54px;height:54px;font-size:18px;border-radius:17px 0 17px 17px}
+.final input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.final .marca{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--campo);display:grid;place-items:center}.final .marca svg{width:18px;height:18px;stroke:var(--azul);opacity:0}
+.final:has(:checked){background:var(--azul);border-color:var(--azul);color:#fff}.final:has(:checked) small{color:#fff}.final:has(:checked) .marca{background:#fff;border-color:#fff}.final:has(:checked) .marca svg{opacity:1}.final:has(:focus-visible){outline:3px solid var(--azul);outline-offset:3px}
+.sug{margin:0 0 14px}.sug .pessoas{background:var(--gelo);border-radius:16px 0 16px 16px;padding:2px 8px}@media (min-width:720px){.sug{display:none}}
+@media (hover:hover){.final:not(:has(:checked)):hover{background:var(--claro)}.pri:not(:disabled):hover{background:var(--azul-2);border-color:var(--azul-2)}.sec:not(:disabled):hover,.abrir:hover,.setores button:not([aria-current=true]):hover,.pessoa:not(:disabled):hover,.op:not(:has(:disabled)):hover{background-color:var(--claro)}}
 @media (min-width:600px){main{padding:28px 20px 60px}header{padding:34px 34px 36px;border-radius:32px 0 32px 32px}h1{font-size:40px}.logo{width:230px}.card{padding:30px 32px}.acoes{margin:16px -32px -30px;padding:14px 32px 20px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
 @media (prefers-reduced-motion:no-preference){#tela>*{animation:entra .28s ease-out}@keyframes entra{from{opacity:0;transform:translateY(8px)}}}
 </style>
@@ -118,6 +126,10 @@ body.travado{overflow:hidden}
   }
   function fim(titulo, texto, certo) { eu = null; mostrar([el('div', { 'class': 'fim' }, [certo ? el('div', { 'class': 'selo' }, [ico(VISTO)]) : null, el('h2', { texto: titulo }), el('p', { 'class': 'dica', texto: texto })])]); }
 
+  var FASES = ['Indicações', 'Final da unidade', 'Final da rede'];
+  function caminho(fase) { return el('ol', { 'class': 'caminho', 'aria-label': 'Fases da votação' }, FASES.map(function (n, i) { var f = i + 1; return el('li', { 'class': f < fase ? 'feito' : f === fase ? 'agora' : '', 'aria-current': f === fase ? 'step' : false }, [el('i', { 'aria-hidden': 'true', texto: f < fase ? '' : String(f) }, f < fase ? [ico(VISTO)] : []), document.createTextNode(n), f < fase ? el('span', { 'class': 'so-leitor', texto: ' (encerrada)' }) : null]); })); }
+  function misturar(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[k]; l[k] = x; } return l; }
+  var CONVITE = ['', 'Indique os três colegas da sua unidade que, na sua opinião, mais se destacaram profissionalmente ao longo do ano.', 'Os mais indicados da sua unidade estão na final. Escolha quem deve representar a unidade na final da rede.', 'Cada unidade tem o seu representante. Escolha quem deve ser o Melhor do Ano da rede.'];
   function inicio(periodo) {
     var ponto = el('input', { type: 'text', id: 'ponto', inputmode: 'numeric', autocomplete: 'off', maxlength: '12' });
     var nasc = el('input', { type: 'text', id: 'nasc', inputmode: 'numeric', autocomplete: 'off', maxlength: '5', placeholder: 'DD/MM' });
@@ -130,10 +142,11 @@ body.travado{overflow:hidden}
       ev.preventDefault(); falha(''); quem = { ponto: ponto.value, nascimento: nasc.value, unidade: uni.value };
       if (!ponto.value.trim() || !/^\d{2}\/\d{2}$/.test(nasc.value)) return falha('Informe o número do ponto e o dia e mês de nascimento, por exemplo 05/03.');
       ocupado(b, true, 'Conferindo...');
-      chamar('entrar', quem, function (r) { if (r.jaVotou) return fim('Você já votou', r.erro, true); if (r.unidades) { uni.textContent = ''; uni.appendChild(el('option', { value: '', texto: 'Escolha' })); r.unidades.forEach(function (u) { uni.appendChild(el('option', { value: u, texto: u })); }); caixaUni.hidden = false; } if (!r.ok) return falha(r.erro); eu = r; votos = []; passo = 0; history.pushState({ voto: 1 }, ''); quemE(); }, function () { ocupado(b, false, 'Continuar'); });
+      chamar('entrar', quem, function (r) { if (r.jaVotou) return fim('Você já votou', r.erro, true); if (r.unidades) { uni.textContent = ''; uni.appendChild(el('option', { value: '', texto: 'Escolha' })); r.unidades.forEach(function (u) { uni.appendChild(el('option', { value: u, texto: u })); }); caixaUni.hidden = false; } if (!r.ok) return falha(r.erro); eu = r; votos = []; passo = 0; history.pushState({ voto: 1 }, ''); if (r.fase > 1) return finalistas(); var meus = eu.colegas.filter(function (c) { return c.setor === eu.setor; }), outros = eu.colegas.filter(function (c) { return c.setor !== eu.setor; }); eu.sugestoes = misturar(meus).concat(misturar(outros)); quemE(); }, function () { ocupado(b, false, 'Continuar'); });
     });
-    mostrar([el('h2', { texto: 'Identifique-se para votar' }), el('p', { 'class': 'dica', texto: 'Indique os três colegas da sua unidade que, na sua opinião, mais se destacaram profissionalmente ao longo do ano.' }), f,
-      el('p', { 'class': 'nota' }, [el('b', { texto: 'Votação aberta até ' + periodo.fim }), el('span', { texto: 'Suas indicações ficam registradas com o seu nome e são vistas apenas pela equipe responsável pela votação.' })])]);
+    mostrar([caminho(periodo.fase || 1), el('h2', { texto: 'Identifique-se para votar' }), el('p', { 'class': 'dica', texto: CONVITE[periodo.fase || 1] }), f,
+      el('p', { 'class': 'nota' }, [el('b', { texto: FASES[(periodo.fase || 1) - 1] + ': aberta até ' + periodo.fim }), el('span', { texto: (periodo.fase > 1 ? 'Seu voto fica registrado' : 'Suas indicações ficam registradas') + ' com o seu nome e só a equipe responsável pela votação vê.' })]),
+      el('details', { 'class': 'dados' }, [el('summary', { texto: 'Como usamos os seus dados' }), el('p', { texto: 'O número do ponto e o dia e mês de nascimento servem só para confirmar quem está votando. O nome e o setor aparecem para os colegas escolherem em quem votar. Usamos esses dados apenas nesta votação de reconhecimento interno.' }), el('p', { texto: 'Para corrigir um dado, tirar dúvidas ou não aparecer entre os nomes, fale com o RH.' })])]);
   }
 
   /* ---------- busca de colegas: sem acento, em qualquer ordem e com grafia parecida ---------- */
@@ -167,6 +180,21 @@ body.travado{overflow:hidden}
       passo ? el('div', { 'class': 'acoes' }, [el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar })]) : null]);
   }
 
+  /* ---------- finais: um voto entre os finalistas ---------- */
+  function finalistas() {
+    onde = 'final'; var rede = eu.fase === 3, escolha = null, b = el('button', { type: 'button', 'class': 'pri', texto: 'Escolha um nome', clique: function () {
+      falha(''); if (!escolha) return falha('Escolha um dos finalistas.');
+      ocupado(b, true, 'Enviando...'); enviando = true; var campos = tela.querySelectorAll('.final input'); campos.forEach(function (x) { x.disabled = true; });
+      chamar('votar', { ponto: quem.ponto, nascimento: quem.nascimento, unidade: quem.unidade, confirmo: true, fase: eu.fase, id: escolha.id }, function (r) {
+        if (r.jaVotou) return fim('Você já votou', r.erro, true); if (!r.ok) return falha(r.erro);
+        quem = {}; fim('Voto registrado!', rede ? 'Obrigado por participar da final! Em breve vamos conhecer o Melhor do Ano da rede.' : 'Obrigado pela sua participação! O mais votado representará a sua unidade na final da rede.', true);
+      }, function () { enviando = false; if (!eu) return; ocupado(b, false, 'Votar em ' + escolha.nome.split(' ')[0]); campos.forEach(function (x) { x.disabled = false; }); });
+    } });
+    mostrar([caminho(eu.fase), el('h2', { id: 'pergunta', texto: rede ? 'Quem deve ser o Melhor do Ano da rede?' : 'Quem deve representar a sua unidade?' }), el('p', { 'class': 'dica', texto: 'Olá, ' + eu.nome + '! Escolha um nome. Depois de enviar, não é possível mudar o voto.' }),
+      el('fieldset', { 'aria-labelledby': 'pergunta', 'class': 'finalistas' }, misturar(eu.colegas).map(function (c) { var x = el('input', { type: 'radio', name: 'final', value: c.id }); x.addEventListener('change', function () { falha(''); escolha = c; b.textContent = 'Votar em ' + c.nome.split(' ')[0]; }); return el('label', { 'class': 'final' }, [x].concat(rosto(c, rede ? c.unidade : ''), [el('span', { 'class': 'marca', 'aria-hidden': 'true' }, [ico(VISTO)])])); })),
+      el('div', { 'class': 'acoes' }, [b])]);
+  }
+
   /* ---------- quadro de escolha: no celular, tela cheia (setores e depois nomes); no computador, os dois lado a lado ---------- */
   function abrirQuadro() {
     if (quadro) return; var v = votos[passo], setor = null, setores = {}, toque = matchMedia('(pointer:coarse)').matches;
@@ -177,20 +205,23 @@ body.travado{overflow:hidden}
     var volta = el('button', { type: 'button', 'class': 'volta', clique: function () { campo.value = ''; escolherSetor(null); } }, [ico(TRAS), document.createTextNode('Setores')]);
     var pNomes = el('div', { 'class': 'parte p-nomes' }, [el('div', { 'class': 'titulo' }, [volta, aviso]), lista]);
     function linhaSetor(s, n) { return el('li', {}, [botoes[s] = el('button', { type: 'button', clique: function () { campo.value = ''; escolherSetor(s); } }, [el('span', { 'class': 'nome', texto: s + ' ' }), el('span', { 'class': 'n', texto: String(n) }), ico(SETA)])]); }
-    var pSetores = el('div', { 'class': 'parte p-setores' }, [el('h3', { texto: 'Ou escolha o setor' }), el('ul', { 'class': 'setores' }, Object.keys(setores).sort(function (x, y) { return x.localeCompare(y, 'pt-BR'); }).map(function (s) { return linhaSetor(s, setores[s].length); }))]);
+    function linhaPessoa(c) {
+      var usado = votos.some(function (x, i) { return i !== passo && x.id === c.id; });
+      return el('li', {}, [el('button', { type: 'button', 'class': 'pessoa', disabled: usado, clique: function () { if (v.id !== c.id) votos[passo] = { id: c.id, motivos: [], outro: '' }; fecharQuadro(); porQue(); } }, rosto(c, usado ? 'Você já indicou' : '').concat(usado ? [] : [ico(SETA)]))]);
+    }
+    // algumas pessoas ja aparecem antes de digitar: primeiro as do setor de quem vota, em ordem sorteada para nao favorecer ninguem
+    function sugestoes(n) { return el('ul', { 'class': 'pessoas' }, eu.sugestoes.filter(function (c) { return !votos.some(function (x) { return x.id === c.id; }); }).slice(0, n).map(linhaPessoa)); }
+    var pSetores = el('div', { 'class': 'parte p-setores' }, [el('div', { 'class': 'sug' }, [el('h3', { texto: 'Sugestões' }), sugestoes(3)]), el('h3', { texto: 'Ou escolha o setor' }), el('ul', { 'class': 'setores' }, Object.keys(setores).sort(function (x, y) { return x.localeCompare(y, 'pt-BR'); }).map(function (s) { return linhaSetor(s, setores[s].length); }))]);
     function escolherSetor(s) { var antes = setor; setor = s; listar(); if (s) aviso.focus({ preventScroll: true }); else if (antes) botoes[antes].focus(); }
     function listar() {
       var t = limpo(campo.value).replace(/[^a-z0-9]/g, ''), gente = t ? procurar(campo.value) : setor ? setores[setor] : null; // sem setor e sem busca, nenhum nome aparece
       lista.textContent = ''; limpar.hidden = !campo.value;
       quadro.setAttribute('data-ver', gente ? 'nomes' : 'setores'); Object.keys(botoes).forEach(function (s) { botoes[s].setAttribute('aria-current', String(!t && s === setor)); });
       pNomes.scrollTop = 0;
-      if (!gente) { aviso.textContent = 'Colegas'; return lista.appendChild(el('p', { 'class': 'vazio', texto: 'Escolha um setor ao lado ou procure pelo nome.' })); }
+      if (!gente) { aviso.textContent = 'Sugestões'; lista.appendChild(sugestoes(6)); return lista.appendChild(el('p', { 'class': 'vazio', texto: 'Para ver mais colegas, escolha um setor ou procure pelo nome.' })); }
       aviso.textContent = !t ? setor : gente.length ? gente.length + (gente.length > 1 ? ' colegas encontrados' : ' colega encontrado') : 'Nenhum colega encontrado';
       if (!gente.length) return lista.appendChild(el('p', { 'class': 'vazio', texto: 'Confira o nome ou procure pelo setor. Aparecem aqui apenas os colegas da sua unidade.' }));
-      lista.appendChild(el('ul', { 'class': 'pessoas' }, gente.map(function (c) {
-        var usado = votos.some(function (x, i) { return i !== passo && x.id === c.id; });
-        return el('li', {}, [el('button', { type: 'button', 'class': 'pessoa', disabled: usado, clique: function () { if (v.id !== c.id) votos[passo] = { id: c.id, motivos: [], outro: '' }; fecharQuadro(); porQue(); } }, rosto(c, usado ? 'Você já indicou' : '').concat(usado ? [] : [ico(SETA)]))]);
-      })));
+      lista.appendChild(el('ul', { 'class': 'pessoas' }, gente.map(linhaPessoa)));
     }
     campo.addEventListener('input', function () { listar(); }); campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); campo.blur(); } });
     quadro = el('dialog', { 'class': 'quadro', 'aria-labelledby': 'quadro-titulo' }, [el('div', { 'class': 'dentro' }, [
@@ -224,14 +255,14 @@ body.travado{overflow:hidden}
     if (quadro) return quadro.recuar(); if (onde === 'conferir') { passo = eu.quantos - 1; return porQue(); }
     if (passo) { passo--; return votos[passo].id ? porQue() : quemE(); } if (onde === 'porque') abrirQuadro();
   }
-  window.addEventListener('popstate', function () { if (!eu || (onde === 'quem' && !passo && !quadro)) return; history.pushState({ voto: 1 }, ''); if (!enviando) voltar(); }); // o Voltar do celular volta uma etapa, sem perder o voto
+  window.addEventListener('popstate', function () { if (!eu || onde === 'final' || (onde === 'quem' && !passo && !quadro)) return; history.pushState({ voto: 1 }, ''); if (!enviando) voltar(); }); // o Voltar do celular volta uma etapa, sem perder o voto
 
   /* ---------- conferir ---------- */
   function revisar() {
     onde = 'conferir'; var ok = el('input', { type: 'checkbox', id: 'ok' }), botoes = [], volta = el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: voltar }), b = el('button', { type: 'button', 'class': 'pri', texto: 'Enviar voto', clique: function () {
       falha(''); if (!ok.checked) return falha('Marque a confirmação para enviar.');
       ocupado(b, true, 'Enviando...'); enviando = true; botoes.forEach(function (x) { x.disabled = true; });
-      chamar('votar', { ponto: quem.ponto, nascimento: quem.nascimento, unidade: quem.unidade, confirmo: true, votos: votos }, function (r) {
+      chamar('votar', { ponto: quem.ponto, nascimento: quem.nascimento, unidade: quem.unidade, confirmo: true, fase: 1, votos: votos }, function (r) {
         if (r.jaVotou) return fim('Você já votou', r.erro, true); if (!r.ok) return falha(r.erro);
         quem = {}; votos = []; fim('Voto registrado!', 'Obrigado pela sua participação! Juntos, vamos reconhecer quem faz a diferença na nossa história.', true);
       }, function () { enviando = false; ocupado(b, false, 'Enviar voto'); botoes.forEach(function (x) { x.disabled = false; }); });
@@ -244,7 +275,7 @@ body.travado{overflow:hidden}
 
   chamar('abrir', null, function (p) {
     if (p.situacao === 'aberta') return inicio(p);
-    if (p.situacao === 'antes') return fim('A votação ainda não começou', 'Volte a partir de ' + p.inicio + '.');
+    if (p.situacao === 'antes') return fim(p.fase > 1 ? 'Vem aí: ' + FASES[p.fase - 1].toLowerCase() : 'A votação ainda não começou', 'A votação ' + (p.fase > 1 ? 'desta fase ' : '') + 'abre em ' + p.inicio + '. Guarde este link.');
     if (p.situacao === 'depois') return fim('Votação encerrada', 'Obrigado a todos que participaram. Em breve o resultado será divulgado.');
     fim('Votação indisponível', 'Procure o RH ou a TI.');
   });
