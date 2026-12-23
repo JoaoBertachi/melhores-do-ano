@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- v1.3.1 - 23/12/2026 -->
+<title>Melhores do Ano 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0071b9;--verde:#67bd45;--tinta:#13212e;--tinta2:#4d5d6c;--gelo:#f3f7fb;--linha:#d5e1ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gelo);color:var(--tinta);font:500 16px/1.5 Montserrat,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header{background:var(--azul);color:#fff;border-radius:28px 0 28px 28px;padding:26px 24px;margin-bottom:16px}
+header p{margin:6px 0 0}h1{font-size:28px;line-height:1.15;margin:0;font-weight:800}
+.card{background:#fff;border:1px solid var(--linha);border-radius:24px 0 24px 24px;padding:22px 20px}
+h2{font-size:21px;line-height:1.25;margin:0 0 6px;outline:none}.dica{color:var(--tinta2);margin:0 0 18px;font-size:15px}
+label.campo,legend{display:block;font-weight:700;margin:0 0 6px}fieldset{border:0;padding:0;margin:20px 0 0}
+input[type=text],select{width:100%;min-height:52px;border:2px solid #7f93a5;border-radius:14px;padding:10px 14px;font:600 17px Montserrat,Arial,sans-serif;color:var(--tinta);background:#fff;margin-bottom:16px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+h2:focus{outline:none}
+.op{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 12px;border:1px solid var(--linha);border-radius:14px;margin-bottom:8px;cursor:pointer}
+.op input{width:22px;height:22px;flex:none;accent-color:var(--azul)}.op:has(input:checked){border-color:var(--azul);background:#eaf4fb}.op:has(input:disabled){color:#5f6f7d;cursor:default}
+.acoes{display:flex;gap:10px;margin-top:20px}
+button{flex:1;min-height:52px;border-radius:14px;border:2px solid var(--azul);background:var(--azul);color:#fff;font:700 17px Montserrat,Arial,sans-serif;cursor:pointer}
+form button{width:100%}button.sec{background:#fff;color:var(--azul);flex:0 1 38%}button:disabled{opacity:.6;cursor:wait}
+#erro{background:#fdecec;color:#8f1414;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-weight:600}
+.passos{display:flex;gap:6px;margin:0 0 16px}.passos i{flex:1;height:6px;border-radius:6px;background:var(--linha)}.passos i.on{background:var(--verde)}
+.quem{background:#eaf4fb;border-radius:14px;padding:12px 14px;margin:0 0 18px}.quem b{display:block;font-size:18px}
+.res{border-top:1px solid var(--linha);padding:14px 0}.res b{display:block}.res span{color:var(--tinta2);font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Melhores do Ano 2026</h1><p>Chegou a hora de reconhecer quem fez a diferença.</p></header>
+<section class="card"><div id="erro" role="alert" hidden></div><div id="tela"><h2>Carregando...</h2></div></section>
+</main>
+<script>
+(function () {
+  var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxJdsC1XvdVtW-BWzzIitGtQhbeUEIuNNY_B_4S58Rckf4wnXpDgYPzEp-7uNiWqURI/exec';
+  var LIMITE = 25000;
+  var tela = document.getElementById('tela'), erro = document.getElementById('erro'), eu = null, quem = {}, votos = [], passo = 0;
+  function el(tag, attrs, filhos) {
+    var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { if (k === 'texto') e.textContent = attrs[k]; else if (k === 'clique') e.addEventListener('click', attrs[k]); else if (attrs[k] !== false) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); });
+    (filhos || []).forEach(function (f) { if (f) e.appendChild(f); }); return e;
+  }
+  function mostrar(filhos) { falha(''); tela.textContent = ''; filhos.forEach(function (f) { if (f) tela.appendChild(f); }); var h = tela.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  function falha(t) { erro.textContent = t; erro.hidden = !t; if (t) erro.scrollIntoView({ block: 'center' }); }
+  tela.addEventListener('input', function () { falha(''); });
+  function ocupado(b, sim, t) { b.disabled = sim; b.textContent = t; }
+  function chamar(nome, arg, certo, sempre) {
+    // credentials 'omit': sem isso, quem tem duas contas Google no navegador recebe erro
+    // O Google as vezes perde um pedido: sem resposta em LIMITE, tenta mais uma vez. A trava do programa impede voto dobrado
+    function tentar(vez) {
+      var c = new AbortController(), t = setTimeout(function () { c.abort(); }, LIMITE);
+      return fetch(SERVIDOR, { method: 'POST', credentials: 'omit', signal: c.signal, body: JSON.stringify({ acao: nome, dados: arg }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (r) { clearTimeout(t); return vez > 1 && nome === 'votar' && r.jaVotou ? { ok: true } : r; }, // a primeira tentativa ja tinha gravado
+          function (e) { clearTimeout(t); if (vez > 1) throw e; return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return tentar(2); }); });
+    }
+    tentar(1).then(function (r) { if (sempre) sempre(); certo(r); }, function () { if (sempre) sempre(); falha('Não foi possível falar com o servidor. Verifique a internet e tente de novo.'); });
+  }
+  function fim(titulo, texto) { mostrar([el('h2', { texto: titulo }), el('p', { 'class': 'dica', texto: texto })]); }
+
+  function inicio(periodo) {
+    var ponto = el('input', { type: 'text', id: 'ponto', inputmode: 'numeric', autocomplete: 'off', maxlength: '12' });
+    var nasc = el('input', { type: 'text', id: 'nasc', inputmode: 'numeric', autocomplete: 'off', maxlength: '5', placeholder: 'DD/MM' });
+    nasc.addEventListener('input', function () { var n = nasc.value.replace(/\D/g, '').slice(0, 4); nasc.value = n.length > 2 ? n.slice(0, 2) + '/' + n.slice(2) : n; });
+    var uni = el('select', { id: 'unidade' }), caixaUni = el('div', { hidden: true }, [el('label', { 'class': 'campo', 'for': 'unidade', texto: 'Sua unidade' }), uni]);
+    [ponto, nasc].forEach(function (c) { c.addEventListener('input', function () { caixaUni.hidden = true; uni.textContent = ''; }); });
+    var b = el('button', { type: 'submit', texto: 'Continuar' });
+    var f = el('form', { novalidate: true }, [el('label', { 'class': 'campo', 'for': 'ponto', texto: 'Número do ponto' }), ponto, el('label', { 'class': 'campo', 'for': 'nasc', texto: 'Dia e mês do seu nascimento' }), nasc, caixaUni, b]);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); falha(''); quem = { ponto: ponto.value, nascimento: nasc.value, unidade: uni.value };
+      if (!ponto.value.trim() || !/^\d{2}\/\d{2}$/.test(nasc.value)) return falha('Informe o número do ponto e o dia e mês de nascimento, por exemplo 05/03.');
+      ocupado(b, true, 'Conferindo...');
+      chamar('entrar', quem, function (r) { if (r.jaVotou) return fim('Você já votou', r.erro); if (r.unidades) { uni.textContent = ''; uni.appendChild(el('option', { value: '', texto: 'Escolha' })); r.unidades.forEach(function (u) { uni.appendChild(el('option', { value: u, texto: u })); }); caixaUni.hidden = false; } if (!r.ok) return falha(r.erro); eu = r; votos = []; passo = 0; escolher(); }, function () { ocupado(b, false, 'Continuar'); });
+    });
+    mostrar([el('h2', { texto: 'Identifique-se para votar' }), el('p', { 'class': 'dica', texto: 'Você vai indicar os colegas da sua unidade que mais se destacaram no ano. Suas indicações ficam registradas com o seu nome e são vistas apenas pela equipe responsável pela votação. Votação aberta até ' + periodo.fim + '.' }), f]);
+  }
+
+  function escolher() {
+    var v = votos[passo] || (votos[passo] = { id: '', motivos: [], outro: '' }), nomes = ['primeiro', 'segundo', 'terceiro'];
+    var usados = votos.filter(function (x, i) { return i !== passo; }).map(function (x) { return x.id; });
+    var sel = el('select', { id: 'colega' }, [el('option', { value: '', texto: 'Escolha um colega' })]), setores = {};
+    eu.colegas.forEach(function (c) { if (usados.indexOf(c.id) < 0) (setores[c.setor || 'Outros'] = setores[c.setor || 'Outros'] || []).push(c); });
+    Object.keys(setores).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (s) { sel.appendChild(el('optgroup', { label: s }, setores[s].map(function (c) { return el('option', { value: c.id, texto: c.nome }); }))); });
+    sel.value = v.id; sel.addEventListener('change', function () { v.id = sel.value; });
+    var outro = el('input', { type: 'text', id: 'outro', maxlength: '80' }); outro.value = v.outro; outro.addEventListener('input', function () { v.outro = outro.value; });
+    var caixaOutro = el('div', {}, [el('label', { 'class': 'campo', 'for': 'outro', texto: 'Qual?' }), outro]), caixas = [];
+    function acertar() { v.motivos = caixas.filter(function (c) { return c.checked; }).map(function (c) { return Number(c.value); }); caixas.forEach(function (c) { c.disabled = !c.checked && v.motivos.length >= 3; }); caixaOutro.hidden = v.motivos.indexOf(eu.motivos.length - 1) < 0; }
+    var ops = eu.motivos.map(function (m, i) { var c = el('input', { type: 'checkbox', value: String(i) }); c.checked = v.motivos.indexOf(i) >= 0; c.addEventListener('change', acertar); caixas.push(c); return el('label', { 'class': 'op' }, [c, el('span', { texto: m })]); });
+    acertar();
+    mostrar([el('div', { 'class': 'passos', 'aria-hidden': 'true' }, Array.apply(null, Array(eu.quantos + 1)).map(function (_, i) { return el('i', { 'class': i <= passo ? 'on' : '' }); })),
+      passo ? null : el('p', { 'class': 'quem' }, [el('b', { texto: 'Olá, ' + eu.nome }), el('span', { texto: eu.unidade + (eu.setor ? ', ' + eu.setor : '') })]),
+      el('h2', { texto: 'Quem é o ' + nomes[passo] + ' colega que você indica?' }), el('p', { 'class': 'dica', texto: 'Indicação ' + (passo + 1) + ' de ' + eu.quantos + '. As indicações têm o mesmo peso.' }),
+      el('label', { 'class': 'campo', 'for': 'colega', texto: 'Colega' }), sel,
+      el('fieldset', {}, [el('legend', { texto: 'Por quais motivos? Escolha até três.' })].concat(ops, [caixaOutro])),
+      el('div', { 'class': 'acoes' }, [passo ? el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: function () { passo--; escolher(); } }) : null,
+        el('button', { type: 'button', texto: 'Continuar', clique: function () {
+          if (!v.id) return falha('Escolha um colega.'); if (!v.motivos.length) return falha('Escolha pelo menos um motivo.');
+          if (!caixaOutro.hidden && !v.outro.trim()) return falha('Escreva qual é o outro motivo.');
+          passo++; if (passo < eu.quantos) escolher(); else revisar();
+        } })])]);
+  }
+
+  function revisar() {
+    var ok = el('input', { type: 'checkbox', id: 'ok' }), b = el('button', { type: 'button', texto: 'Enviar voto', clique: function () {
+      falha(''); if (!ok.checked) return falha('Marque a confirmação para enviar.');
+      ocupado(b, true, 'Enviando...'); voltar.disabled = true;
+      chamar('votar', { ponto: quem.ponto, nascimento: quem.nascimento, unidade: quem.unidade, confirmo: true, votos: votos }, function (r) {
+        if (r.jaVotou) return fim('Você já votou', r.erro); if (!r.ok) return falha(r.erro);
+        eu = null; quem = {}; votos = []; fim('Voto registrado!', 'Obrigado pela sua participação! Juntos, vamos reconhecer quem faz a diferença na nossa história.');
+      }, function () { ocupado(b, false, 'Enviar voto'); voltar.disabled = false; });
+    } }), voltar = el('button', { type: 'button', 'class': 'sec', texto: 'Voltar', clique: function () { passo = eu.quantos - 1; escolher(); } });
+    mostrar([el('h2', { texto: 'Confira suas indicações' }), el('p', { 'class': 'dica', texto: 'Depois de enviar, não é possível mudar o voto.' })].concat(votos.map(function (v) {
+      var c = eu.colegas.filter(function (x) { return x.id === v.id; })[0];
+      return el('div', { 'class': 'res' }, [el('b', { texto: c.nome }), el('span', { texto: v.motivos.map(function (i) { return i === eu.motivos.length - 1 ? v.outro.trim() : eu.motivos[i]; }).join('; ') })]);
+    }), [el('label', { 'class': 'op' }, [ok, el('span', { texto: 'Confirmo que fiz minhas indicações considerando o desempenho profissional dos colegas e respeitando as regras da votação.' })]), el('div', { 'class': 'acoes' }, [voltar, b])]));
+  }
+
+  chamar('abrir', null, function (p) {
+    if (p.situacao === 'aberta') return inicio(p);
+    if (p.situacao === 'antes') return fim('A votação ainda não começou', 'Volte a partir de ' + p.inicio + '.');
+    if (p.situacao === 'depois') return fim('Votação encerrada', 'Obrigado a todos que participaram. Em breve o resultado será divulgado.');
+    fim('Votação indisponível', 'Procure o RH ou a TI.');
+  });
+})();
+</script>
+</body>
+</html>
